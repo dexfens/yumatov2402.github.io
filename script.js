@@ -1,4 +1,4 @@
-// Меню и модалки
+// Меню
 function toggleMenu() { document.getElementById('sideMenu').classList.toggle('active'); }
 function openModal(id) { document.getElementById(id).classList.add('active'); }
 function closeModal(id) { document.getElementById(id).classList.remove('active'); }
@@ -15,6 +15,7 @@ function scrollToServersAndRegister() {
 
 // Логика входа/регистрации
 let isRegisterMode = true;
+
 function toggleAuthMode() {
     isRegisterMode = !isRegisterMode;
     var title = document.getElementById('modalTitle');
@@ -34,11 +35,14 @@ async function handleAuth() {
     var email = document.getElementById('regEmail').value;
     var pass = document.getElementById('regPass').value;
     var nick = document.getElementById('regNick').value;
+    
     if (!email || !pass) { alert('Заполни почту и пароль!'); return; }
 
     if (isRegisterMode) {
         if (!nick) { alert('Придумай никнейм!'); return; }
-        const { error } = await supabaseClient.auth.signUp({ email, password: pass, options: { data: { nickname: nick } } });
+        const { error } = await supabaseClient.auth.signUp({ 
+            email, password: pass, options: { data: { nickname: nick } } 
+        });
         if (error) alert('Ошибка: ' + error.message);
         else { alert('Успех!'); window.location.href = 'profile.html'; }
     } else {
@@ -48,7 +52,7 @@ async function handleAuth() {
     }
 }
 
-// ПРОВЕРКА ПРОФИЛЯ
+// Проверка авторизации на главной
 async function checkAuthOnMain() {
     const { data: { session } } = await supabaseClient.auth.getSession();
     const user = session ? session.user : null;
@@ -68,12 +72,11 @@ async function checkAuthOnMain() {
         if (menuProfileLink) menuProfileLink.style.display = 'block';
         if (menuAuthLink) menuAuthLink.style.display = 'none';
     } else {
-        if (authBtn) authBtn.style.display = 'block';
+        if (authBtn) authBtn.style.display = 'block'; // Показываем кнопку в шапке
         if (profileBtn) profileBtn.style.display = 'none';
         if (menuProfileLink) menuProfileLink.style.display = 'none';
         if (menuAuthLink) menuAuthLink.style.display = 'block';
     }
 }
 
-// Запуск
-document.addEventListener('DOMContentLoaded', () => setTimeout(checkAuthOnMain, 1000));
+document.addEventListener('DOMContentLoaded', () => setTimeout(checkAuthOnMain, 500));

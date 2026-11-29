@@ -1,172 +1,165 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" translate="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Личный кабинет | YUMATRIN MOBILE</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
-        body { 
-            background: #0a0a0a; 
-            color: white; 
-            min-height: 100vh;
-            background-image: radial-gradient(circle at 50% 0%, rgba(255, 87, 34, 0.1) 0%, transparent 50%);
-        }
-
-        /* Верхняя панель */
-        .top-bar { 
-            background: rgba(10, 10, 10, 0.9); 
-            padding: 15px 20px; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .logo { font-size: 18px; font-weight: 900; }
-        .logo span.y { color: #FFD700; }
-        .logo span.m { color: #FF5722; }
-
-        /* Основной контейнер */
-        .dashboard { 
-            max-width: 800px; 
-            margin: 40px auto; 
-            padding: 0 20px;
-            display: grid; 
-            grid-template-columns: 1fr; 
-            gap: 20px; 
-        }
-
-        /* Карточка профиля */
-        .profile-card { 
-            background: #151515; 
-            border: 1px solid #333; 
-            border-radius: 15px; 
-            padding: 30px; 
-            display: flex; 
-            align-items: center; 
-            gap: 20px;
-            position: relative;
-            overflow: hidden;
-        }
-        .profile-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #FFD700;
-        }
-        .avatar { 
-            width: 80px; height: 80px; 
-            background: linear-gradient(135deg, #FFD700, #FF5722); 
-            border-radius: 50%; 
-            display: flex; justify-content: center; align-items: center; 
-            font-size: 32px; color: black; font-weight: 900;
-        }
-        .user-info h2 { font-size: 24px; margin-bottom: 5px; }
-        .user-info .email { color: #888; font-size: 14px; margin-bottom: 10px; }
-        .user-info .status { 
-            display: inline-block; 
-            background: rgba(255, 215, 0, 0.1); 
-            color: #FFD700; 
-            padding: 4px 10px; 
-            border-radius: 20px; 
-            font-size: 12px; 
-            border: 1px solid rgba(255, 215, 0, 0.3);
-        }
-
-        /* Сетка статистики */
-        .stats-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
-            gap: 15px; 
-        }
-        .stat-box { 
-            background: #151515; 
-            border: 1px solid #333; 
-            border-radius: 12px; 
-            padding: 20px; 
-            text-align: center;
-            transition: 0.3s;
-        }
-        .stat-box:hover { border-color: #FF5722; transform: translateY(-2px); }
-        .stat-box h3 { color: #888; font-size: 12px; text-transform: uppercase; margin-bottom: 10px; }
-        .stat-box .value { font-size: 28px; font-weight: 900; color: #FFD700; }
-        .stat-box .currency { font-size: 14px; color: #FF5722; margin-left: 5px; }
-
-        /* Кнопки действий */
-        .actions { 
-            display: grid; 
-            grid-template-columns: 1fr 1fr; 
-            gap: 15px; 
-            margin-top: 20px;
-        }
-        .btn { 
-            padding: 15px; 
-            border-radius: 10px; 
-            font-weight: bold; 
-            text-align: center; 
-            cursor: pointer; 
-            transition: 0.3s; 
-            border: none; 
-            font-size: 16px; 
-            text-decoration: none;
-            display: flex; justify-content: center; align-items: center;
-        }
-        .btn-play { background: #FF5722; color: white; box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4); }
-        .btn-play:hover { background: #e64a19; transform: translateY(-2px); }
-        .btn-logout { background: transparent; border: 1px solid #555; color: #aaa; }
-        .btn-logout:hover { background: #333; color: white; }
-
-        @media (max-width: 600px) {
-            .profile-card { flex-direction: column; text-align: center; }
-            .actions { grid-template-columns: 1fr; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Шапка -->
-    <div class="top-bar">
-        <div class="logo"><span class="y">YUMATRIN</span> <span class="m">MOBILE</span></div>
-        <a href="index.html" style="color: #aaa; text-decoration: none; font-size: 14px;">← На главную</a>
-    </div>
+    <!-- Шапка (упрощенная) -->
+    <header style="position: relative; background: transparent; border: none; padding: 20px;">
+        <div class="header-left">
+            <div class="logo-container">
+                <img src="IMAGES/logo.jpg" alt="YM">
+                <span><span class="title-yellow">YUMATRIN</span> <span class="title-orange">MOBILE</span></span>
+            </div>
+        </div>
+        <a href="index.html" class="header-back-btn">← На главную</a>
+    </header>
 
-    <!-- Дашборд -->
-    <div class="dashboard">
+    <!-- Основной контейнер кабинета -->
+    <div class="dashboard-wrapper">
         
-        <!-- Профиль -->
-        <div class="profile-card">
-            <div class="avatar" id="userAvatar">YM</div>
-            <div class="user-info">
-                <h2 id="userName">Загрузка...</h2>
-                <div class="email" id="userEmail">...</div>
-                <div class="status">🟢 В сети</div>
+        <!-- ЛЕВОЕ МЕНЮ -->
+        <aside class="dash-sidebar">
+            <div class="dash-server-badge">
+                <span>🛡️</span> 01 СЕРВЕР
             </div>
-        </div>
+            
+            <div class="dash-menu">
+                <p class="dash-menu-title">Информация</p>
+                <a href="#" class="dash-menu-item active">
+                    <span class="icon">👤</span> Основная информация
+                </a>
+                <a href="#" class="dash-menu-item" onclick="alert('В разработке'); return false;">
+                    <span class="icon">🚗</span> Ваше имущество
+                </a>
+                
+                <p class="dash-menu-title">Общее</p>
+                <a href="#" class="dash-menu-item" onclick="alert('В разработке'); return false;">
+                    <span class="icon">🏆</span> Рейтинг
+                </a>
+                
+                <p class="dash-menu-title">Развлечения</p>
+                <a href="#" class="dash-menu-item" onclick="alert('В разработке'); return false;">
+                    <span class="icon">🎲</span> Игровая рулетка
+                </a>
 
-        <!-- Статистика -->
-        <div class="stats-grid">
-            <div class="stat-box">
-                <h3>Уровень</h3>
-                <div class="value">1</div>
+                <a href="#" class="dash-menu-item logout-item" onclick="logout()">
+                    <span class="icon">🚪</span> Выйти из кабинета
+                </a>
             </div>
-            <div class="stat-box">
-                <h3>Баланс</h3>
-                <div class="value">500 <span class="currency">YM</span></div>
-            </div>
-            <div class="stat-box">
-                <h3>Машины</h3>
-                <div class="value">0</div>
-            </div>
-            <div class="stat-box">
-                <h3>Часы в игре</h3>
-                <div class="value">0</div>
-            </div>
-        </div>
+        </aside>
 
-        <!-- Действия -->
-        <div class="actions">
-            <button class="btn btn-play" onclick="alert('Игра в разработке!')">Войти в игру</button>
-            <button class="btn btn-logout" onclick="logout()">Выйти</button>
-        </div>
+        <!-- ПРАВАЯ ЧАСТЬ (КОНТЕНТ) -->
+        <main class="dash-content">
+            <div class="dash-hello">👋 Привет, <span id="userName">Игрок</span>! Это твоя основная информация!</div>
+            
+            <div class="dash-grid-top">
+                <!-- Карточка персонажа -->
+                <div class="dash-card character-card">
+                    <div class="char-title">Имя персонажа</div>
+                    <div class="char-name" id="userNameCard">Игрок</div>
+                    <div class="char-avatar">
+                        <img src="IMAGES/logo.jpg" alt="Avatar">
+                    </div>
+                    <div class="char-id">Игровой ID: <span id="userId">001</span></div>
+                    <div class="char-last-login">Последний вход:<br><span id="lastLogin">Сегодня</span></div>
+                    
+                    <div class="char-status">
+                        <div class="status-crown">👑</div>
+                        <div class="status-text">Статус<br><span>Без PREMIUM</span></div>
+                    </div>
+                </div>
 
+                <!-- Правая сетка карточек -->
+                <div class="stats-grid">
+                    <div class="stat-card stat-gold">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-label">Количество YM</div>
+                        <div class="stat-value">500 <span>YM</span></div>
+                    </div>
+                    <div class="stat-card stat-green">
+                        <div class="stat-icon">💵</div>
+                        <div class="stat-label">Мои наличные</div>
+                        <div class="stat-value">₽ 3,051,570</div>
+                    </div>
+                    <div class="stat-card stat-blue">
+                        <div class="stat-icon">💳</div>
+                        <div class="stat-label">Денег на счету</div>
+                        <div class="stat-value">₽ 318,910</div>
+                    </div>
+                    <div class="stat-card stat-purple">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-label">Игровой уровень</div>
+                        <div class="stat-value">1 <span>LVL</span></div>
+                    </div>
+                    <div class="stat-card stat-pink">
+                        <div class="stat-icon">🎮</div>
+                        <div class="stat-label">Отыграно всего</div>
+                        <div class="stat-value">0 <span>дней</span></div>
+                    </div>
+                    <div class="stat-card stat-red">
+                        <div class="stat-icon">🤝</div>
+                        <div class="stat-label">Организация</div>
+                        <div class="stat-value">Отсутствует</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Навыки -->
+            <div class="skills-section">
+                <h3 class="dash-section-title">Твои навыки владения оружием</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-name">Desert Eagle</div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div>
+                        <div class="skill-percent">0%</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">SCAR-H</div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div>
+                        <div class="skill-percent">0%</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">M4</div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 0%;"></div></div>
+                        <div class="skill-percent">0%</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">MP5</div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 2%;"></div></div>
+                        <div class="skill-percent">2%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Доп. информация -->
+            <div class="skills-section" style="margin-top: 40px;">
+                <h3 class="dash-section-title">Дополнительная информация</h3>
+                <div class="extra-grid">
+                    <div class="extra-card border-green">
+                        <div class="extra-icon">⏱️</div>
+                        <div class="extra-label">Количество EXP</div>
+                        <div class="extra-value">19,837 / 145,000</div>
+                    </div>
+                    <div class="extra-card border-blue">
+                        <div class="extra-icon">📱</div>
+                        <div class="extra-label">Тарифный план</div>
+                        <div class="extra-value">Закончился</div>
+                    </div>
+                    <div class="extra-card border-pink">
+                        <div class="extra-icon">📞</div>
+                        <div class="extra-label">Номер телефона</div>
+                        <div class="extra-value">Отсутствует</div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
     </div>
 
     <!-- Подключение Supabase -->
@@ -175,19 +168,17 @@
         // ВСТАВЬ СВОИ КЛЮЧИ
         const SUPABASE_URL = 'https://gczulopgxwilgjzymgqk.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_SmRxDF-kuxeSCkXn_ENKcw_wipiFYA5';
-        
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         async function checkUser() {
             const { data: { user } } = await supabaseClient.auth.getUser();
-
             if (!user) {
                 window.location.href = 'index.html';
             } else {
                 const nickname = user.user_metadata.nickname || 'Игрок';
+                // Подставляем ник в разные места
                 document.getElementById('userName').innerText = nickname;
-                document.getElementById('userEmail').innerText = user.email;
-                document.getElementById('userAvatar').innerText = nickname.charAt(0).toUpperCase();
+                document.getElementById('userNameCard').innerText = nickname;
             }
         }
         
