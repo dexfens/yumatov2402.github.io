@@ -268,10 +268,10 @@
             <span class="close-btn" onclick="closeModal('registerModal')">&times;</span>
             <h3 style="font-size: 1.8rem; margin-bottom: 20px;">Регистрация</h3>
             <div class="checkout-form">
-                <label class="checkout-label">Введи игровой ник</label><input type="text" class="checkout-input" placeholder="Ник" required>
-                <label class="checkout-label">Укажи почту</label><input type="email" class="checkout-input" placeholder="E-mail" required>
-                <label class="checkout-label">Придумай пароль</label><input type="password" class="checkout-input" placeholder="Пароль" required>
-                <button class="modal-btn" onclick="alert('Регистрация скоро откроется!')">Зарегистрироваться</button>
+                <input type="text" id="regNick" class="checkout-input" placeholder="Ник" required>
+<input type="email" id="regEmail" class="checkout-input" placeholder="E-mail" required>
+<input type="password" id="regPass" class="checkout-input" placeholder="Пароль" required>
+                <button class="modal-btn" onclick="registerUser()">Зарегистрироваться</button>
             </div>
         </div>
     </div>
@@ -336,6 +336,41 @@
         window.onclick = function(event) {
             if (event.target.classList.contains('modal-overlay')) {
                 event.target.classList.remove('active');
+            }
+        }
+    </script>
+       <!-- Подключаем библиотеку Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script>
+        // ВСТАВЬ СВОИ ДАННЫЕ СЮДА
+        const SUPABASE_URL = 'https://gczulopgxwilgjzymgqk.supabase.co'; 
+        const SUPABASE_ANON_KEY = 'sb_publishable_SmRxDF-kuxeSCkXn_ENKcw_wipiFYA5';
+        
+        // Создаем подключение
+        const supabaseClient = supabase.createClient(SUPABASE_URL , SUPABASE_ANON_KEY);
+        
+          async function registerUser() {
+            var nick = document.getElementById('regNick').value;
+            var email = document.getElementById('regEmail').value;
+            var pass = document.getElementById('regPass').value;
+
+            if (!nick || !email || !pass) {
+                alert('Пожалуйста, заполни все поля!');
+                return;
+            }
+
+            const { data, error } = await supabaseClient.auth.signUp({
+                email: email,
+                password: pass,
+                options: { data: { nickname: nick } }
+            });
+
+            if (error) {
+                alert('Ошибка: ' + error.message);
+            } else {
+                alert('Регистрация успешна!');
+                window.location.href = 'profile.html';
             }
         }
     </script>
