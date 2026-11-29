@@ -7,6 +7,64 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     
     <style>
+                /* Стили для правой части шапки */
+        .header-right {
+            display: flex;
+            align-items: center;
+            margin-left: auto; /* Прижимает к правому краю */
+            padding-right: 20px;
+        }
+
+        .auth-btn {
+            background: transparent;
+            color: #FFD700;
+            border: 2px solid #FFD700;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .auth-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #151515;
+            border: 1px solid #333;
+            padding: 5px 15px 5px 5px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+        .profile-btn:hover {
+            border-color: #FF5722;
+            background: #222;
+        }
+
+        .mini-avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #FFD700, #FF5722);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: black;
+            font-size: 14px;
+        }
+
+        .profile-btn span {
+            font-size: 14px;
+            font-weight: bold;
+        }
         /* БАЗА */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
         body { background-color: #0a0a0a; color: white; overflow-x: hidden; }
@@ -107,8 +165,8 @@
 </head>
 <body>
 
-    <!-- Шапка -->
-    <header>
+        <!-- Шапка -->
+        <header>
         <div class="header-left">
             <div class="burger-menu" onclick="toggleMenu()">
                 <span></span><span></span><span></span>
@@ -118,6 +176,31 @@
                 <span><span class="title-yellow">YUMATRIN</span> <span class="title-orange">MOBILE</span></span>
             </div>
         </div>
+
+        <!-- ВОТ СЮДА НУЖНО ВСТАВИТЬ ЭТОТ БЛОК -->
+        <div class="header-right" id="userHeader">
+            <a href="#" onclick="openModal('registerModal')" class="auth-btn" id="authBtn">Войти / Регистрация</a>
+            
+            <a href="profile.html" class="profile-btn" id="profileBtn" style="display: none;">
+                <div class="mini-avatar" id="headerAvatar">YM</div>
+                <span id="headerNickname">Ник</span>
+            </a>
+        </div>
+
+    </header>
+
+        <!-- ВСТАВЛЯЕШЬ ВОТ СЮДА (после закрывающего </div> блока header-left) -->
+        <div class="header-right" id="userHeader">
+            <!-- Кнопка, если не залогинен -->
+            <a href="#" onclick="openModal('registerModal')" class="auth-btn" id="authBtn">Войти / Регистрация</a>
+            
+            <!-- Кнопка-профиль, если залогинен (скрыта по умолчанию) -->
+            <a href="profile.html" class="profile-btn" id="profileBtn" style="display: none;">
+                <div class="mini-avatar" id="headerAvatar">YM</div>
+                <span id="headerNickname">Ник</span>
+            </a>
+        </div>
+
     </header>
 
     <!-- Боковое меню -->
@@ -127,7 +210,8 @@
         <a href="#download-section" onclick="toggleMenu()">Скачать игру</a>
         <a onclick="openDonatePage(); toggleMenu();" class="menu-donate-btn">ДОНАТ <span class="menu-x2-badge">x2</span></a>
         <a href="#socials" onclick="toggleMenu()">Соцсети</a>
-        <a onclick="scrollToServersAndRegister(); toggleMenu();">Регистрация</a>
+        <a href="profile.html" id="menuProfileLink" style="display: none;">Мой профиль</a>
+        <a href="#" id="menuAuthLink" onclick="openModal('registerModal'); toggleMenu();">Вход / Регистрация</a>
     </div>
 
     <!-- Главный экран -->
@@ -262,16 +346,36 @@
         </div>
     </div>
 
-    <!-- Модалка: Регистрация -->
+        <!-- Модалка: Регистрация и Вход -->
     <div class="modal-overlay" id="registerModal">
         <div class="modal-content" style="max-width: 450px;">
             <span class="close-btn" onclick="closeModal('registerModal')">&times;</span>
-            <h3 style="font-size: 1.8rem; margin-bottom: 20px;">Регистрация</h3>
+            
+            <!-- Заголовок -->
+            <h3 id="modalTitle" style="font-size: 1.8rem; margin-bottom: 20px;">Регистрация</h3>
+            
             <div class="checkout-form">
-                <input type="text" id="regNick" class="checkout-input" placeholder="Ник" required>
-<input type="email" id="regEmail" class="checkout-input" placeholder="E-mail" required>
-<input type="password" id="regPass" class="checkout-input" placeholder="Пароль" required>
-                <button class="modal-btn" onclick="registerUser()">Зарегистрироваться</button>
+                <!-- Поле Никнейма (скрываем при входе) -->
+                <div id="nickGroup">
+                    <label class="checkout-label">Введи игровой ник</label>
+                    <input type="text" id="regNick" class="checkout-input" placeholder="Ник" required>
+                </div>
+                
+                <label class="checkout-label">Укажи почту</label>
+                <input type="email" id="regEmail" class="checkout-input" placeholder="E-mail" required>
+                
+                <label class="checkout-label">Пароль</label>
+                <input type="password" id="regPass" class="checkout-input" placeholder="Пароль" required>
+                
+                <!-- Кнопка действия -->
+                <button class="modal-btn" id="submitBtn" onclick="handleAuth()">Зарегистрироваться</button>
+                
+                <!-- Переключатель -->
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="#" id="switchModeLink" onclick="toggleAuthMode(); return false;" style="color: #FFD700; font-size: 14px; text-decoration: none;">
+                        У меня уже есть аккаунт
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -340,39 +444,17 @@
         }
     </script>
        <!-- Подключаем библиотеку Supabase -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     
     <script>
-        // ВСТАВЬ СВОИ ДАННЫЕ СЮДА
-        const SUPABASE_URL = 'https://gczulopgxwilgjzymgqk.supabase.co'; 
+        const SUPABASE_URL = 'https://gczulopgxwilgjzymgqk.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_SmRxDF-kuxeSCkXn_ENKcw_wipiFYA5';
         
         // Создаем подключение
-        const supabaseClient = supabase.createClient(SUPABASE_URL , SUPABASE_ANON_KEY);
-        
-          async function registerUser() {
-            var nick = document.getElementById('regNick').value;
-            var email = document.getElementById('regEmail').value;
-            var pass = document.getElementById('regPass').value;
-
-            if (!nick || !email || !pass) {
-                alert('Пожалуйста, заполни все поля!');
-                return;
-            }
-
-            const { data, error } = await supabaseClient.auth.signUp({
-                email: email,
-                password: pass,
-                options: { data: { nickname: nick } }
-            });
-
-            if (error) {
-                alert('Ошибка: ' + error.message);
-            } else {
-                alert('Регистрация успешна!');
-                window.location.href = 'profile.html';
-            }
-        }
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+ 
+    
     </script>
+    <script src="script.js"></script>
 </body>
 </html>

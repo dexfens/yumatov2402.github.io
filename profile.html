@@ -7,47 +7,183 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
-        body { background: #0a0a0a; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-        .profile-card { background: #151515; border: 1px solid #333; padding: 40px; border-radius: 15px; text-align: center; max-width: 400px; width: 100%; }
-        .avatar { width: 80px; height: 80px; background: #FFD700; border-radius: 50%; margin: 0 auto 20px; display: flex; justify-content: center; align-items: center; font-size: 30px; color: black; font-weight: bold; }
-        h2 { margin-bottom: 10px; }
-        .email { color: #aaa; margin-bottom: 30px; font-size: 14px; }
-        .btn { display: block; width: 100%; padding: 15px; background: #FF5722; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; text-decoration: none; margin-bottom: 10px; transition: 0.3s; }
-        .btn:hover { background: #e64a19; }
-        .btn-outline { background: transparent; border: 2px solid #FFD700; color: #FFD700; }
-        .btn-outline:hover { background: rgba(255,215,0,0.1); }
+        body { 
+            background: #0a0a0a; 
+            color: white; 
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 50% 0%, rgba(255, 87, 34, 0.1) 0%, transparent 50%);
+        }
+
+        /* Верхняя панель */
+        .top-bar { 
+            background: rgba(10, 10, 10, 0.9); 
+            padding: 15px 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .logo { font-size: 18px; font-weight: 900; }
+        .logo span.y { color: #FFD700; }
+        .logo span.m { color: #FF5722; }
+
+        /* Основной контейнер */
+        .dashboard { 
+            max-width: 800px; 
+            margin: 40px auto; 
+            padding: 0 20px;
+            display: grid; 
+            grid-template-columns: 1fr; 
+            gap: 20px; 
+        }
+
+        /* Карточка профиля */
+        .profile-card { 
+            background: #151515; 
+            border: 1px solid #333; 
+            border-radius: 15px; 
+            padding: 30px; 
+            display: flex; 
+            align-items: center; 
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .profile-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #FFD700;
+        }
+        .avatar { 
+            width: 80px; height: 80px; 
+            background: linear-gradient(135deg, #FFD700, #FF5722); 
+            border-radius: 50%; 
+            display: flex; justify-content: center; align-items: center; 
+            font-size: 32px; color: black; font-weight: 900;
+        }
+        .user-info h2 { font-size: 24px; margin-bottom: 5px; }
+        .user-info .email { color: #888; font-size: 14px; margin-bottom: 10px; }
+        .user-info .status { 
+            display: inline-block; 
+            background: rgba(255, 215, 0, 0.1); 
+            color: #FFD700; 
+            padding: 4px 10px; 
+            border-radius: 20px; 
+            font-size: 12px; 
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        /* Сетка статистики */
+        .stats-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+            gap: 15px; 
+        }
+        .stat-box { 
+            background: #151515; 
+            border: 1px solid #333; 
+            border-radius: 12px; 
+            padding: 20px; 
+            text-align: center;
+            transition: 0.3s;
+        }
+        .stat-box:hover { border-color: #FF5722; transform: translateY(-2px); }
+        .stat-box h3 { color: #888; font-size: 12px; text-transform: uppercase; margin-bottom: 10px; }
+        .stat-box .value { font-size: 28px; font-weight: 900; color: #FFD700; }
+        .stat-box .currency { font-size: 14px; color: #FF5722; margin-left: 5px; }
+
+        /* Кнопки действий */
+        .actions { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px; 
+            margin-top: 20px;
+        }
+        .btn { 
+            padding: 15px; 
+            border-radius: 10px; 
+            font-weight: bold; 
+            text-align: center; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            border: none; 
+            font-size: 16px; 
+            text-decoration: none;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .btn-play { background: #FF5722; color: white; box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4); }
+        .btn-play:hover { background: #e64a19; transform: translateY(-2px); }
+        .btn-logout { background: transparent; border: 1px solid #555; color: #aaa; }
+        .btn-logout:hover { background: #333; color: white; }
+
+        @media (max-width: 600px) {
+            .profile-card { flex-direction: column; text-align: center; }
+            .actions { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="profile-card">
-        <div class="avatar" id="userAvatar">YM</div>
-        <h2 id="userName">Загрузка...</h2>
-        <div class="email" id="userEmail">...</div>
-        
-        <a href="index.html" class="btn">Вернуться на сайт</a>
-        <button onclick="logout()" class="btn btn-outline">Выйти из аккаунта</button>
+    <!-- Шапка -->
+    <div class="top-bar">
+        <div class="logo"><span class="y">YUMATRIN</span> <span class="m">MOBILE</span></div>
+        <a href="index.html" style="color: #aaa; text-decoration: none; font-size: 14px;">← На главную</a>
     </div>
 
-    <!-- 1. Подключаем библиотеку -->
+    <!-- Дашборд -->
+    <div class="dashboard">
+        
+        <!-- Профиль -->
+        <div class="profile-card">
+            <div class="avatar" id="userAvatar">YM</div>
+            <div class="user-info">
+                <h2 id="userName">Загрузка...</h2>
+                <div class="email" id="userEmail">...</div>
+                <div class="status">🟢 В сети</div>
+            </div>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h3>Уровень</h3>
+                <div class="value">1</div>
+            </div>
+            <div class="stat-box">
+                <h3>Баланс</h3>
+                <div class="value">500 <span class="currency">YM</span></div>
+            </div>
+            <div class="stat-box">
+                <h3>Машины</h3>
+                <div class="value">0</div>
+            </div>
+            <div class="stat-box">
+                <h3>Часы в игре</h3>
+                <div class="value">0</div>
+            </div>
+        </div>
+
+        <!-- Действия -->
+        <div class="actions">
+            <button class="btn btn-play" onclick="alert('Игра в разработке!')">Войти в игру</button>
+            <button class="btn btn-logout" onclick="logout()">Выйти</button>
+        </div>
+
+    </div>
+
+    <!-- Подключение Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        // 2. ВСТАВЬ СЮДА СВОИ КЛЮЧИ (те же, что в index.html)
+        // ВСТАВЬ СВОИ КЛЮЧИ
         const SUPABASE_URL = 'https://gczulopgxwilgjzymgqk.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_SmRxDF-kuxeSCkXn_ENKcw_wipiFYA5';
         
-        // 3. Создаем клиент (называем его supabaseClient)
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        // 4. Проверяем, кто залогинен
         async function checkUser() {
             const { data: { user } } = await supabaseClient.auth.getUser();
 
             if (!user) {
-                // Если нет пользователя — на главную
                 window.location.href = 'index.html';
             } else {
-                // Если есть — показываем данные
                 const nickname = user.user_metadata.nickname || 'Игрок';
                 document.getElementById('userName').innerText = nickname;
                 document.getElementById('userEmail').innerText = user.email;
@@ -57,7 +193,6 @@
         
         checkUser();
 
-        // 5. Выход
         async function logout() {
             await supabaseClient.auth.signOut();
             window.location.href = 'index.html';
