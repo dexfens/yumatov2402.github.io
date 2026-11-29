@@ -324,3 +324,161 @@ details[open] .rule-header {
     background: #222;
     border-bottom: 1px solid #333;
 }
+
+/* ==========================================
+   НОВЫЙ ФУТЕР (ПОДВАЛ САЙТА)
+   ========================================== */
+
+footer {
+    background: #050505;
+    border-top: 1px solid #222;
+    padding: 60px 20px 20px;
+    margin-top: 50px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr; /* 4 колонки */
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+/* Стили для колонок */
+.footer-col h4 {
+    color: #FFD700; /* Желтый заголовок */
+    margin-bottom: 20px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 900;
+}
+
+.footer-col a {
+    display: block;
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-col a:hover {
+    color: #FF5722; /* Оранжевый при наведении */
+    padding-left: 5px; /* Небольшой сдвиг вправо */
+}
+
+/* Реквизиты */
+.footer-requisites p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.footer-requisites strong {
+    color: #eee;
+}
+
+/* Копирайт */
+.copyright {
+    text-align: center;
+    color: #555;
+    font-size: 12px;
+    border-top: 1px solid #222;
+    padding-top: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- АДАПТИВ ПОД ТЕЛЕФОНЫ --- */
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr; /* 2 колонки на планшетах */
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr; /* 1 колонка на телефонах */
+        gap: 30px;
+    }
+    
+    .footer-col h4 {
+        margin-bottom: 15px;
+    }
+}
+
+/* Ряд с круглыми иконками */
+.social-icons-row {
+    display: flex;
+    gap: 12px; /* Расстояние между кружочками */
+    margin-top: 15px;
+}
+
+/* Сама круглая кнопка */
+.social-icon {
+    width: 36px;
+    height: 36px;
+    background: #1a1a1a; /* Темный фон */
+    border: 1px solid #333;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+/* Картинка внутри кнопки */
+.social-icon img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    
+    /* ВОТ ГЛАВНАЯ МАГИЯ: делаем картинку серой и полупрозрачной */
+    filter: grayscale(100%) opacity(0.6); 
+    transition: 0.3s;
+}
+
+/* При наведении на кнопку: картинка становится цветной (или белой) */
+.social-icon:hover {
+    background: #222; /* Фон кнопки чуть светлеет */
+    border-color: #FFD700; /* Рамка становится желтой */
+    transform: translateY(-3px); /* Кнопка подпрыгивает */
+}
+
+.social-icon:hover img {
+    /* Убираем серость, возвращаем цвет (если хочешь желтый, скажи, сделаем по-другому) */
+    filter: grayscale(0%) opacity(1); 
+}
+
+/* Принудительно прячем старые огромные иконки */
+img[src*="Youtube.png"]:not([style*="18px"]),
+img[src*="Telegram.png"]:not([style*="18px"]),
+img[src*="VK.png"]:not([style*="18px"]),
+img[src*="Discord.png"]:not([style*="18px"]) {
+    display: none !important;
+}
+
+/* Стили для кнопки "Войти" в шапке */
+.auth-btn {
+    background: transparent;
+    color: #FFD700; /* Желтый текст */
+    border: 2px solid #FFD700; /* Желтая рамка */
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.auth-btn:hover {
+    background: rgba(255, 215, 0, 0.1); /* Легкий желтый фон при наведении */
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); /* Неоновое свечение */
+    transform: translateY(-2px);
+}

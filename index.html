@@ -5,66 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YUMATRIN MOBILE</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-    
+    <link rel="stylesheet" href="style.css">
     <style>
-                /* Стили для правой части шапки */
-        .header-right {
-            display: flex;
-            align-items: center;
-            margin-left: auto; /* Прижимает к правому краю */
-            padding-right: 20px;
-        }
-
-        .auth-btn {
-            background: transparent;
-            color: #FFD700;
-            border: 2px solid #FFD700;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 14px;
-            transition: 0.3s;
-            text-decoration: none;
-        }
-        .auth-btn:hover {
-            background: rgba(255, 215, 0, 0.1);
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
-        }
-
-        .profile-btn {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: #151515;
-            border: 1px solid #333;
-            padding: 5px 15px 5px 5px;
-            border-radius: 50px;
-            text-decoration: none;
-            color: white;
-            transition: 0.3s;
-        }
-        .profile-btn:hover {
-            border-color: #FF5722;
-            background: #222;
-        }
-
-        .mini-avatar {
-            width: 32px;
-            height: 32px;
-            background: linear-gradient(135deg, #FFD700, #FF5722);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-weight: bold;
-            color: black;
-            font-size: 14px;
-        }
-
-        .profile-btn span {
-            font-size: 14px;
-            font-weight: bold;
-        }
         /* БАЗА */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
         body { background-color: #0a0a0a; color: white; overflow-x: hidden; }
@@ -81,6 +23,10 @@
         .logo-container img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
         .title-yellow { color: var(--gold); }
         .title-orange { color: var(--orange); }
+
+        .header-right { display: flex; align-items: center; margin-left: auto; }
+        .profile-btn { display: flex; align-items: center; gap: 10px; background: #151515; border: 1px solid #333; padding: 5px 15px 5px 5px; border-radius: 50px; color: white; transition: 0.3s; }
+        .mini-avatar { width: 32px; height: 32px; background: linear-gradient(135deg, var(--gold), var(--orange)); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; color: black; font-size: 14px; }
 
         /* БОКОВОЕ МЕНЮ */
         .nav-menu { position: fixed; top: 80px; left: -300px; width: 250px; height: calc(100vh - 80px); background: #111; border-right: 1px solid rgba(255, 215, 0, 0.2); display: flex; flex-direction: column; padding: 20px; gap: 15px; transition: 0.4s ease; z-index: 999; }
@@ -132,74 +78,24 @@
         .social-group h3 { margin-bottom: 20px; font-weight: normal; color: #aaa; font-size: 16px; }
         .social-grid { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
         .social-card { display: flex; align-items: center; gap: 10px; padding: 15px 30px; border-radius: 10px; font-weight: bold; transition: 0.3s; color: white; background: #151515; border: 1px solid #333; }
-                /* --- СТИЛИ ДЛЯ СОЦСЕТЕЙ --- */
-        .social-card { 
-            display: flex; 
-            align-items: center; 
-            gap: 10px; 
-            padding: 15px 30px; 
-            border-radius: 10px; 
-            font-weight: bold; 
-            transition: 0.3s; 
-            color: white; 
-            background: #151515; 
-            border: 1px solid #333; /* По умолчанию темная рамка */
-        }
+        .social-card.yt:hover { background: #ff0000; border-color: #ff0000; }
+        .social-card.tt:hover { background: #00f2fe; color: black; border-color: #00f2fe; }
+        .social-card.ds:hover { background: #5865F2; border-color: #5865F2; }
+        .social-card.vk:hover { background: #0077FF; border-color: #0077FF; }
+        .social-card.tg:hover { background: #0088cc; border-color: #0088cc; }
 
-        /* Эффект при наведении на любую кнопку */
-        .social-card:hover {
-            transform: translateY(-3px); /* Кнопка чуть подпрыгивает */
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5); /* Тень */
-        }
-
-        /* Цвета для каждой соцсети при наведении */
-        .social-card.yt:hover { 
-            background: #ff0000; 
-            border-color: #ff0000; 
-            box-shadow: 0 0 15px rgba(255, 0, 0, 0.6); /* Красное свечение */
-        }
-        
-        .social-card.tt:hover { 
-            background: #00f2fe; 
-            color: black; 
-            border-color: #00f2fe; 
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.6); /* Голубое свечение */
-        }
-        
-        .social-card.ds:hover { 
-            background: #5865F2; 
-            border-color: #5865F2; 
-            box-shadow: 0 0 15px rgba(88, 101, 242, 0.6); /* Фиолетовое свечение */
-        }
-        
-        .social-card.vk:hover { 
-            background: #0077FF; 
-            border-color: #0077FF; 
-            box-shadow: 0 0 15px rgba(0, 119, 255, 0.6); /* Синее свечение */
-        }
-        
-        .social-card.tg:hover { 
-            background: #0088cc; 
-            border-color: #0088cc; 
-            box-shadow: 0 0 15px rgba(0, 136, 204, 0.6); /* Голубое свечение */
-        }
-
-        /* Стили для картинок внутри кнопок */
-        .social-card img {
-            width: 24px;
-            height: 24px;
-            object-fit: contain;
-        }
-
-        /* Футер */
-        footer { background: #050505; border-top: 1px solid #222; padding: 50px 20px 20px; margin-top: 50px; }
-        .footer-container { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; margin-bottom: 40px; }
-        .footer-col-main { max-width: 400px; }
-        .footer-col-main p { color: #888; font-size: 14px; margin-top: 15px; line-height: 1.6; }
-        .footer-col h4 { color: var(--gold); margin-bottom: 15px; }
-        .footer-col a { display: block; color: #aaa; font-size: 14px; margin-bottom: 10px; cursor: pointer; }
+        /* ФУТЕР */
+        footer { background: #050505; border-top: 1px solid #222; padding: 60px 20px 20px; margin-top: 50px; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 20px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 900; }
+        .footer-col a { display: block; color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none; transition: 0.3s; }
         .footer-col a:hover { color: var(--orange); }
-        .copyright { text-align: center; color: #555; font-size: 12px; border-top: 1px solid #222; padding-top: 20px; }
+        .footer-socials-clean { display: flex; gap: 10px; margin-top: 15px; }
+        .footer-socials-clean a { display: flex; justify-content: center; align-items: center; width: 36px; height: 36px; background: #1a1a1a; border-radius: 8px; border: 1px solid #333; transition: 0.3s; margin-bottom: 0; }
+        .footer-socials-clean img { width: 18px !important; height: 18px !important; object-fit: contain !important; filter: brightness(0) invert(1); opacity: 0.7; }
+        .footer-socials-clean a:hover { background: var(--orange); border-color: var(--orange); }
+        .footer-socials-clean a:hover img { opacity: 1; }
+        .copyright { text-align: center; color: #555; font-size: 12px; border-top: 1px solid #222; padding-top: 20px; max-width: 1200px; margin: 0 auto; }
 
         /* МОДАЛКИ */
         .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
@@ -213,12 +109,43 @@
         .checkout-input:focus { outline: none; border-color: var(--gold); }
         .modal-btn { width: 100%; padding: 15px; background: var(--gold); color: black; font-weight: bold; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 10px; transition: 0.3s; }
         .modal-btn:hover { background: white; box-shadow: 0 0 15px rgba(255,215,0,0.5); }
+
+        /* Адаптив */
+        @media (max-width: 900px) { .footer-container { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 600px) { .footer-container { grid-template-columns: 1fr; } .hero-buttons { flex-direction: column; } }
+    .footer-socials-clean {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.footer-socials-clean a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    background: #1a1a1a;
+    border-radius: 8px;
+    border: 1px solid #333;
+    color: #ccc;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.footer-socials-clean a:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: white;
+}
     </style>
 </head>
 <body>
 
-        <!-- Шапка -->
-        <header>
+    <!-- Шапка -->
+    <header>
         <div class="header-left">
             <div class="burger-menu" onclick="toggleMenu()">
                 <span></span><span></span><span></span>
@@ -228,31 +155,15 @@
                 <span><span class="title-yellow">YUMATRIN</span> <span class="title-orange">MOBILE</span></span>
             </div>
         </div>
-
-        <!-- ВОТ СЮДА НУЖНО ВСТАВИТЬ ЭТОТ БЛОК -->
+        
+        <!-- Блок профиля справа -->
         <div class="header-right" id="userHeader">
-            <a href="#" onclick="openModal('registerModal')" class="auth-btn" id="authBtn">Войти / Регистрация</a>
-            
+            <a href="#" onclick="openModal('registerModal')" class="auth-btn" id="authBtn" style="display: none;">Войти</a>
             <a href="profile.html" class="profile-btn" id="profileBtn" style="display: none;">
                 <div class="mini-avatar" id="headerAvatar">YM</div>
                 <span id="headerNickname">Ник</span>
             </a>
         </div>
-
-    </header>
-
-        <!-- ВСТАВЛЯЕШЬ ВОТ СЮДА (после закрывающего </div> блока header-left) -->
-        <div class="header-right" id="userHeader">
-            <!-- Кнопка, если не залогинен -->
-            <a href="#" onclick="openModal('registerModal')" class="auth-btn" id="authBtn">Войти / Регистрация</a>
-            
-            <!-- Кнопка-профиль, если залогинен (скрыта по умолчанию) -->
-            <a href="profile.html" class="profile-btn" id="profileBtn" style="display: none;">
-                <div class="mini-avatar" id="headerAvatar">YM</div>
-                <span id="headerNickname">Ник</span>
-            </a>
-        </div>
-
     </header>
 
     <!-- Боковое меню -->
@@ -271,27 +182,27 @@
         <h1><span class="title-yellow">YUMATRIN</span> <span class="title-orange">MOBILE</span></h1>
         <p class="hero-subtitle">Мобильный проект нового поколения.<br>Огромный мир, живая экономика —<br>играй по своим правилам.</p>
         <div class="hero-buttons">
-            <button class="hero-btn primary" onclick="openDownloadModal('start', 'Начать играть')">Начать играть</button>
+            <button class="hero-btn primary" onclick="checkAuthAndPlay()">Начать играть</button>
             <a href="#about" class="hero-btn secondary" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">Узнать об игре</a>
         </div>
     </section>
 
     <!-- О проекте -->
-    <section id="about" style="text-align: center;">
+    <section id="about" style="text-align: center; padding: 80px 20px;">
         <h2 class="section-title">О ПРОЕКТЕ</h2>
-        <p style="color: #aaa; max-width: 600px; margin: 0 auto; line-height: 1.6;">Здесь ты сможешь рассказать про свой проект. Какие тачки будут, какой сюжет, чем он лучше «Града».</p>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto; line-height: 1.6;">Здесь ты сможешь рассказать про свой проект. Какие тачки будут, какой сюжет, чем он лучше других.</p>
     </section>
 
     <!-- Серверы -->
     <section class="servers-section" id="servers">
         <h2 class="section-title">Наши серверы</h2>
-        <p class="section-subtitle">Выбирай сервер, который лучше подходит тебе и скорее заходи в YUMATRIN MOBILE</p>
+        <p class="section-subtitle">Выбирай сервер и скорее заходи в YUMATRIN MOBILE</p>
         <div class="servers-grid">
             <div class="server-card">
                 <div class="server-name">01 СЕРВЕР <span>В РАЗРАБОТКЕ</span></div>
                 <div class="server-bar-bg"><div class="server-bar-fill"></div></div>
                 <div class="server-status"><span>Ожидание запуска</span> <span>0 / 1000</span></div>
-                <div class="server-note">Сервер готовится к открытию. Успей зарегистрироваться, чтобы получить уникальный порядковый номер и стартовый капитал при запуске!</div>
+                <div class="server-note">Сервер готовится к открытию. Успей зарегистрироваться!</div>
                 <button class="btn-register" onclick="openModal('registerModal')">Регистрация</button>
             </div>
         </div>
@@ -325,16 +236,16 @@
         </div>
     </section>
 
-    <!-- Соцсети -->
+           <!-- Соцсети -->
     <section class="socials-wrapper" id="socials">
         <div class="social-group" style="margin-bottom: 50px;">
             <h3>Наш видеохостинг</h3>
             <div class="social-grid">
                 <a href="#" class="social-card yt" onclick="openDownloadModal('youtube', 'YouTube канал'); return false;">
-                    <img src="IMAGES/Youtube.png" alt="YouTube" style="width: 24px; height: 24px; object-fit: contain;"> YouTube
+                    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube" style="width: 24px; height: 24px; object-fit: contain;"> YouTube
                 </a>
                 <a href="https://www.tiktok.com/@yumatrin.mobile" target="_blank" rel="noopener noreferrer" class="social-card tt">
-                    <img src="IMAGES/Tiktok.png" alt="TikTok" style="width: 24px; height: 24px; object-fit: contain;"> TikTok
+                    <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok" style="width: 24px; height: 24px; object-fit: contain;"> TikTok
                 </a>
             </div>
         </div>
@@ -342,42 +253,67 @@
             <h3>Наши социальные сети</h3>
             <div class="social-grid">
                 <a href="https://discord.gg/HVjps9DYmQ" target="_blank" rel="noopener noreferrer" class="social-card ds">
-                   <img src="IMAGES/Discord.png" alt="Discord" style="width: 24px; height: 24px; object-fit: contain;"> Discord
+                    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111370.png" alt="Discord" style="width: 24px; height: 24px; object-fit: contain;"> Discord
                 </a>
                 <a href="https://vk.ru/yumatrin" target="_blank" rel="noopener noreferrer" class="social-card vk">
-                    <img src="IMAGES/VK.png" alt="ВКонтакте" style="width: 24px; height: 24px; object-fit: contain;"> ВКонтакте
+                    <img src="https://cdn-icons-png.flaticon.com/512/145/145813.png" alt="ВКонтакте" style="width: 24px; height: 24px; object-fit: contain;"> ВКонтакте
                 </a>
                 <a href="https://t.me/yumatrin" target="_blank" rel="noopener noreferrer" class="social-card tg">
-                    <img src="IMAGES/Telegram.png" alt="Telegram" style="width: 24px; height: 24px; object-fit: contain;"> Telegram
+                    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram" style="width: 24px; height: 24px; object-fit: contain;"> Telegram
                 </a>
             </div>
         </div>
     </section>
 
     <!-- Футер -->
-    <footer>
+    <footer id="footer">
         <div class="footer-container">
+            <!-- Колонка 1: Лого и Реквизиты -->
             <div class="footer-col-main">
-                <div class="logo-container">
-                    <img src="IMAGES/logo.jpg" alt="YM">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                    <img src="IMAGES/logo.jpg" alt="YM" style="width: 40px; height: 40px; border-radius: 8px;">
                     <span><span class="title-yellow">YUMATRIN</span> <span class="title-orange">MOBILE</span></span>
                 </div>
-                <p>Мобильный проект нового поколения. Огромный мир, живая экономика, играй по своим правилам. Стань частью нашей истории.</p>
+                <div style="color: #aaa; font-size: 13px; line-height: 1.6; margin-bottom: 10px;">
+                    <strong>Владелец проекта:</strong><br> Юматов Даниил Айратович<br>
+                    <strong>ИНН:</strong> 027756463121
+                </div>
+                <p style="color: #888; font-size: 14px; line-height: 1.6;">Мобильный проект нового поколения. Огромный мир, живая экономика.</p>
             </div>
+
+            <!-- Колонка 2: Игра -->
             <div class="footer-col">
-                <h4>Игра</h4>
+                <h4>ИГРА</h4>
+                <a href="index.html#download-section">Как начать играть</a>
                 <a href="#servers">Серверы</a>
-                <a href="#download-section">Как начать играть</a>
-                <a onclick="openDonatePage()">ДОНАТ</a>
+                <a href="#" onclick="alert('В разработке'); return false;">Магазин</a>
+                <a href="#" onclick="alert('В разработке'); return false;">Форум</a>
             </div>
+
+            <!-- Колонка 3: Информация -->
             <div class="footer-col">
-                <h4>Информация</h4>
+                <h4>ИНФОРМАЦИЯ</h4>
                 <a href="policy.html">Политика конфиденциальности</a>
                 <a href="rules.html">Правила игры</a>
+                <a href="#" onclick="alert('В разработке'); return false;">Оферта</a>
             </div>
-        </div>
+
+                        <!-- Колонка 4: Контакты и Соцсети -->
+            <div class="footer-col">
+                <h4>КОНТАКТЫ</h4>
+                <a href="mailto:support@yumatrin.ru">✉️ support@yumatrin.ru</a>
+                
+                <!-- НОВЫЙ БЛОК С ТЕКСТОВЫМИ ИКОНКАМИ -->
+                <div class="footer-socials-clean">
+                    <a href="#" title="YouTube">YT</a>
+                    <a href="https://t.me/yumatrin" target="_blank" title="Telegram">TG</a>
+                    <a href="#" title="ВКонтакте">VK</a>
+                    <a href="#" title="Discord">DS</a>
+                </div>
+            </div>
+        
         <div class="copyright">
-            <p>&copy; 2026 YUMATRIN MOBILE. Все права защищены.<br>Проект находится в стадии активной разработки.</p>
+            <p>&copy; 2026 YUMATRIN MOBILE. Все права защищены.</p>
         </div>
     </footer>
 
@@ -387,42 +323,27 @@
             <span class="close-btn" onclick="closeModal('donatePage')">&times;</span>
             <h3 style="color: var(--gold); margin-bottom: 20px;">Донат</h3>
             <p style="margin-bottom: 30px; color: #ccc;">Выберите способ пополнения</p>
-            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-                <div onclick="alert('В разработке')" style="background: #222; padding: 20px; border-radius: 12px; cursor: pointer; width: 200px; border: 1px solid #444;">
-                    <h4 style="color: var(--gold); margin-bottom: 10px;">Любое количество</h4><p style="font-size: 14px;">Введи сумму</p>
-                </div>
-                <div onclick="alert('В разработке')" style="background: #222; padding: 20px; border-radius: 12px; cursor: pointer; width: 200px; border: 1px solid #444;">
-                    <h4 style="color: var(--gold); margin-bottom: 10px;">Купить набор</h4><p style="font-size: 14px;">Готовый пакет</p>
-                </div>
-            </div>
+            <button class="modal-btn" onclick="closeModal('donatePage')">ОК</button>
         </div>
     </div>
 
-        <!-- Модалка: Регистрация и Вход -->
+    <!-- Модалка: Регистрация -->
     <div class="modal-overlay" id="registerModal">
         <div class="modal-content" style="max-width: 450px;">
             <span class="close-btn" onclick="closeModal('registerModal')">&times;</span>
-            
-            <!-- Заголовок -->
             <h3 id="modalTitle" style="font-size: 1.8rem; margin-bottom: 20px;">Регистрация</h3>
-            
             <div class="checkout-form">
-                <!-- Поле Никнейма (скрываем при входе) -->
                 <div id="nickGroup">
                     <label class="checkout-label">Введи игровой ник</label>
                     <input type="text" id="regNick" class="checkout-input" placeholder="Ник" required>
                 </div>
-                
                 <label class="checkout-label">Укажи почту</label>
                 <input type="email" id="regEmail" class="checkout-input" placeholder="E-mail" required>
-                
                 <label class="checkout-label">Пароль</label>
                 <input type="password" id="regPass" class="checkout-input" placeholder="Пароль" required>
                 
-                <!-- Кнопка действия -->
                 <button class="modal-btn" id="submitBtn" onclick="handleAuth()">Зарегистрироваться</button>
                 
-                <!-- Переключатель -->
                 <div style="text-align: center; margin-top: 15px;">
                     <a href="#" id="switchModeLink" onclick="toggleAuthMode(); return false;" style="color: #FFD700; font-size: 14px; text-decoration: none;">
                         У меня уже есть аккаунт
@@ -442,71 +363,15 @@
         </div>
     </div>
 
-    <!-- ВСТРОЕННЫЙ JAVASCRIPT -->
-    <script>
-        function toggleMenu() {
-            var menu = document.getElementById('sideMenu');
-            if (menu) {
-                menu.classList.toggle('active');
-            }
-        }
-
-        function openModal(id) {
-            var modal = document.getElementById(id);
-            if (modal) {
-                modal.classList.add('active');
-            }
-        }
-
-        function closeModal(id) {
-            var modal = document.getElementById(id);
-            if (modal) {
-                modal.classList.remove('active');
-            }
-        }
-
-        function openDownloadModal(platform, name) {
-            var title = document.getElementById('downloadModalTitle');
-            var text = document.getElementById('downloadModalText');
-            if (title && text) {
-                title.innerText = name + ' - В разработке';
-                text.innerText = 'Ссылка на скачивание для ' + name + ' появится после релиза игры. Следите за новостями!';
-                openModal('downloadModal');
-            }
-        }
-
-        function openDonatePage() {
-            openModal('donatePage');
-        }
-
-        function scrollToServersAndRegister() {
-            var servers = document.getElementById('servers');
-            if (servers) {
-                servers.scrollIntoView({ behavior: 'smooth' });
-            }
-            setTimeout(function() {
-                openModal('registerModal');
-            }, 800);
-        }
-
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modal-overlay')) {
-                event.target.classList.remove('active');
-            }
-        }
-    </script>
-       <!-- Подключаем библиотеку Supabase -->
-        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
+    <!-- Подключение Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const SUPABASE_URL = 'https://gczulopgxwilgjzymgqk.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_SmRxDF-kuxeSCkXn_ENKcw_wipiFYA5';
-        
-        // Создаем подключение
+        const SUPABASE_ANON_KEY = 'sb_publishable_SmRxDF-kuxeSCKXn_ENKcw_wipFYAS';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
- 
-    
     </script>
+
+    <!-- Подключение основного скрипта -->
     <script src="script.js"></script>
 </body>
 </html>
