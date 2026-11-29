@@ -162,32 +162,15 @@
         </main>
     </div>
 
-    <!-- Подключение Supabase -->
+        <!-- Подключение Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        // ВСТАВЬ СВОИ КЛЮЧИ
         const SUPABASE_URL = 'https://gczulopgxwilgjzymgqk.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_SmRxDF-kuxeSCkXn_ENKcw_wipiFYA5';
+        const SUPABASE_ANON_KEY = 'sb_publishable_SmRxDF-kuxeSCKXn_ENKcw_wipFYAS';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-        async function checkUser() {
-            const { data: { user } } = await supabaseClient.auth.getUser();
-            if (!user) {
-                window.location.href = 'index.html';
-            } else {
-                const nickname = user.user_metadata.nickname || 'Игрок';
-                // Подставляем ник в разные места
-                document.getElementById('userName').innerText = nickname;
-                document.getElementById('userNameCard').innerText = nickname;
-            }
-        }
-        
-        checkUser();
-
-        async function logout() {
-            await supabaseClient.auth.signOut();
-            window.location.href = 'index.html';
-        }
     </script>
+    
+    <!-- Подключаем наш умный скрипт с защитой -->
+    <script src="script.js"></script>
 </body>
 </html>
