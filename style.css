@@ -99,3 +99,228 @@ footer { background: #050505; border-top: 1px solid #222; padding: 50px 20px 20p
 .checkout-input:focus { outline: none; border-color: var(--gold); }
 .modal-btn { width: 100%; padding: 15px; background: var(--gold); color: black; font-weight: bold; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 10px; transition: 0.3s; }
 .modal-btn:hover { background: white; box-shadow: 0 0 15px rgba(255,215,0,0.5); }
+
+/* ==========================================
+   СТИЛИ ДЛЯ СТРАНИЦЫ ПОЛИТИКИ КОНФИДЕНЦИАЛЬНОСТИ
+   ========================================== */
+
+.policy-page {
+    padding: 120px 20px 60px;
+    background-color: #0a0a0a;
+    display: flex;
+    justify-content: center;
+}
+
+.policy-container {
+    max-width: 900px;
+    width: 100%;
+}
+
+.policy-main-title {
+    color: #FFD700;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.policy-subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 50px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.policy-card {
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+/* Эффект при наведении (как у соцсетей) */
+.hover-glow:hover {
+    border-color: rgba(255, 215, 0, 0.5);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.policy-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 15px;
+}
+
+.policy-header svg {
+    width: 28px;
+    height: 28px;
+    fill: #FFD700; /* Желтый цвет иконок */
+    flex-shrink: 0;
+}
+
+.policy-header h2 {
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.policy-card p {
+    color: #ccc;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.policy-card p:last-child {
+    margin-bottom: 0;
+}
+
+.policy-card b {
+    color: #FFD700; /* Выделяем важные слова желтым */
+}
+
+/* Кнопка "Вернуться на сайт" в шапке */
+.header-back-btn {
+    color: #FFD700;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 8px 16px;
+    border: 2px solid #FFD700;
+    border-radius: 8px;
+    transition: 0.3s;
+    margin-right: 20px;
+}
+
+.header-back-btn:hover {
+    background: rgba(255, 215, 0, 0.1);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+/* Адаптив под телефоны */
+@media (max-width: 600px) {
+    .policy-card {
+        padding: 20px;
+    }
+    .policy-header h2 {
+        font-size: 16px;
+    }
+    .policy-card p {
+        font-size: 14px;
+    }
+}
+
+/* ==========================================
+   СТИЛИ ДЛЯ СТРАНИЦЫ ПРАВИЛ (АККОРДЕОН)
+   ========================================== */
+
+/* Контейнер для правил */
+.rules-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Карточка главы */
+.rule-item {
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.rule-item:hover {
+    border-color: rgba(255, 215, 0, 0.4);
+}
+
+/* Заголовок главы (на который кликают) */
+.rule-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    cursor: pointer;
+    background: #1a1a1a;
+    list-style: none; /* Убираем стандартный треугольник браузера */
+    transition: 0.3s;
+}
+
+.rule-header::-webkit-details-marker {
+    display: none; /* Убираем треугольник в Chrome/Safari */
+}
+
+.rule-header:hover {
+    background: #222;
+}
+
+/* Иконка в заголовке */
+.rule-header svg {
+    width: 24px;
+    height: 24px;
+    fill: #FFD700; /* Желтый цвет */
+    flex-shrink: 0;
+}
+
+.rule-header h2 {
+    font-size: 18px;
+    color: white;
+    margin: 0;
+    font-weight: 700;
+}
+
+/* Содержимое (текст правил) */
+.rule-content {
+    padding: 20px;
+    border-top: 1px solid #333;
+    background: #111;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.rule-content p {
+    color: #ccc;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.rule-content p:last-child {
+    margin-bottom: 0;
+}
+
+.rule-content b {
+    color: #FFD700;
+}
+
+/* Выделение наказаний (красный цвет) */
+.punish {
+    color: #FF5722;
+    font-weight: bold;
+    font-size: 13px;
+    background: rgba(255, 87, 34, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 5px;
+}
+
+/* Анимация появления текста */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Поворот иконки при открытии (если захочешь добавить стрелочку) */
+details[open] .rule-header {
+    background: #222;
+    border-bottom: 1px solid #333;
+}
