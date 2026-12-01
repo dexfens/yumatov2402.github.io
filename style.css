@@ -737,3 +737,218 @@ body {
     .skills-grid { grid-template-columns: 1fr; }
     .extra-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================
+   СТИЛИ ДЛЯ СТРАНИЦЫ "МИР ИГРЫ" (about.html)
+   ========================================== */
+
+.world-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 20px 60px;
+}
+
+.world-container {
+    display: flex;
+    gap: 30px;
+}
+
+/* Боковое меню вкладок */
+.world-sidebar {
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.world-tab {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255,255,255,0.03);
+    color: #aaa;
+    padding: 15px 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.world-tab:hover {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+}
+
+.world-tab.active {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #FFD700;
+    color: #FFD700;
+}
+
+/* Иконки вкладок */
+.tab-icon {
+    width: 24px;
+    height: 24px;
+    fill: currentColor; /* Иконка красится в цвет текста */
+    flex-shrink: 0;
+}
+
+/* Контентная часть */
+.world-content-area {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.world-content {
+    display: none; /* Скрыто по умолчанию */
+}
+
+.world-content.active {
+    display: block !important; /* Показывается, когда активно */
+    animation: fadeInTab 0.4s ease;
+}
+
+@keyframes fadeInTab {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Заголовки и текст */
+.world-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.world-text {
+    color: #aaa;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* Карточки */
+.world-card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.world-info-card {
+    background: #0b0b0f;
+    border: 1px solid #1f1f27;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 20px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    background: rgba(255,255,255,0.05); /* Фон для иконки */
+}
+
+.card-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: #FFD700; /* Желтый цвет иконок в карточках */
+}
+
+.card-header h3 {
+    font-size: 1.4rem;
+    margin: 0;
+    font-weight: 800;
+    color: #fff;
+}
+
+.world-info-card p, .world-info-card ul {
+    color: #d1d5db;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.world-info-card ul {
+    padding-left: 20px;
+}
+
+/* Цветные рамки для карточек (по классам) */
+.card-survival { border-top: 3px solid #00e676; }
+.card-survival .card-header h3 { color: #00e676; }
+.card-survival .card-icon svg { fill: #00e676; }
+
+.card-gov { border-top: 3px solid #ffd700; }
+.card-gov .card-header h3 { color: #ffd700; }
+.card-gov .card-icon svg { fill: #ffd700; }
+
+.card-fsb { border-top: 3px solid #b0bec5; }
+.card-fsb .card-header h3 { color: #b0bec5; }
+.card-fsb .card-icon svg { fill: #b0bec5; }
+
+.card-mvd { border-top: 3px solid #2979ff; }
+.card-mvd .card-header h3 { color: #2979ff; }
+.card-mvd .card-icon svg { fill: #2979ff; }
+
+.card-vch { border-top: 3px solid #4caf50; }
+.card-vch .card-header h3 { color: #4caf50; }
+.card-vch .card-icon svg { fill: #4caf50; }
+
+.card-mz { border-top: 3px solid #ff1744; }
+.card-mz .card-header h3 { color: #ff1744; }
+.card-mz .card-icon svg { fill: #ff1744; }
+
+.card-smi { border-top: 3px solid #ff9100; }
+.card-smi .card-header h3 { color: #ff9100; }
+.card-smi .card-icon svg { fill: #ff9100; }
+
+.card-malina { border-top: 3px solid #f50057; }
+.card-malina .card-header h3 { color: #f50057; }
+.card-malina .card-icon svg { fill: #f50057; }
+
+.card-biz { border-top: 3px solid #00bcd4; }
+.card-biz .card-header h3 { color: #00bcd4; }
+.card-biz .card-icon svg { fill: #00bcd4; }
+
+/* Адаптив для телефонов */
+@media (max-width: 900px) {
+    .world-container {
+        flex-direction: column;
+    }
+    .world-sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    .world-tab {
+        flex: 1 1 40%;
+        justify-content: center;
+    }
+}
+@media (max-width: 600px) {
+    .world-tab {
+        flex: 1 1 100%;
+    }
+    .world-title {
+        font-size: 1.8rem;
+    }
+}
