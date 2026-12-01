@@ -6,62 +6,8 @@
     <title>YUMATRIN MOBILE</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* БАЗА */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
-        body { background-color: #0a0a0a; color: white; overflow-x: hidden; }
-        a { text-decoration: none; color: inherit; }
-        :root { --gold: #FFD700; --orange: #FF5722; }
-
-        /* ШАПКА */
-        header { position: fixed; top: 0; left: 0; width: 100%; height: 80px; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: space-between; padding: 0 30px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); z-index: 1000; }
-        .header-left { display: flex; align-items: center; gap: 20px; }
-        .burger-menu { width: 40px; height: 30px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
-        .burger-menu span { display: block; width: 100%; height: 3px; background-color: var(--gold); border-radius: 2px; transition: 0.3s; }
-        .burger-menu:hover span { background-color: var(--orange); }
-        .logo-container { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; }
-        .logo-container img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
-        .title-yellow { color: var(--gold); }
-        .title-orange { color: var(--orange); }
-
-        .header-right { display: flex; align-items: center; margin-left: auto; }
-        .auth-btn { background: transparent; color: var(--gold); border: 2px solid var(--gold); padding: 8px 16px; border-radius: 8px; font-weight: bold; font-size: 14px; transition: 0.3s; text-decoration: none; }
-        .auth-btn:hover { background: rgba(255, 215, 0, 0.1); box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); }
-        .profile-btn { display: flex; align-items: center; gap: 10px; background: #151515; border: 1px solid #333; padding: 5px 15px 5px 5px; border-radius: 50px; color: white; transition: 0.3s; }
-        .profile-btn:hover { border-color: var(--orange); background: #222; }
-        .mini-avatar { width: 32px; height: 32px; background: linear-gradient(135deg, var(--gold), var(--orange)); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; color: black; font-size: 14px; }
-
-        /* ГЛАВНЫЙ ЭКРАН */
-        .hero { min-height: 100vh; width: 100% !important; max-width: 100% !important; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 40px; position: relative; background: #0a0a0a; background-image: url('IMAGES/bg.jpg'); background-size: cover; background-position: center; }
-        .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0.8) 0%, rgba(120,20,10,0.6) 50%, rgba(10,10,10,1) 100%); z-index: 1; }
-        .hero h1 { font-size: clamp(40px, 8vw, 80px); font-weight: 900; margin-bottom: 20px; position: relative; z-index: 2; text-shadow: 0 0 20px rgba(255,215,0,0.3); }
-        .hero-buttons { display: flex; gap: 20px; position: relative; z-index: 2; flex-wrap: wrap; justify-content: center; }
-        .hero-btn { padding: 18px 40px; font-size: 18px; font-weight: bold; border-radius: 10px; cursor: pointer; transition: 0.3s; border: none; text-transform: uppercase; }
-        .hero-btn.primary { background: var(--orange); color: white; box-shadow: 0 0 20px rgba(255, 87, 34, 0.5); }
-        .hero-btn.primary:hover { background: #e64a19; transform: translateY(-3px); }
-        .hero-btn.secondary { background: transparent; color: var(--gold); border: 2px solid var(--gold); box-shadow: 0 0 15px rgba(255,215,0,0.2); }
-        .hero-btn.secondary:hover { background: rgba(255,215,0,0.1); transform: translateY(-3px); }
-
-        /* СЕКЦИИ */
-        section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
-        .section-title { font-size: 32px; text-align: center; margin-bottom: 10px; color: var(--gold); }
-        .section-subtitle { text-align: center; color: #aaa; margin-bottom: 40px; }
-
-        /* Модалки */
-        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
-        .modal-overlay.active { display: flex; }
-        .modal-content { background: #151515; padding: 30px; border-radius: 15px; width: 100%; max-width: 500px; border: 1px solid rgba(255, 215, 0, 0.3); position: relative; }
-        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 30px; cursor: pointer; color: #888; }
-        .close-btn:hover { color: white; }
-        .checkout-form { display: flex; flex-direction: column; gap: 15px; }
-        .checkout-label { font-size: 14px; color: #aaa; margin-bottom: -5px; }
-        .checkout-input { width: 100%; padding: 12px; background: #0a0a0a; border: 1px solid #333; color: white; border-radius: 8px; font-size: 16px; }
-        .checkout-input:focus { outline: none; border-color: var(--gold); }
-        .modal-btn { width: 100%; padding: 15px; background: var(--gold); color: black; font-weight: bold; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 10px; transition: 0.3s; }
-        .modal-btn:hover { background: white; box-shadow: 0 0 15px rgba(255,215,0,0.5); }
-    </style>
 </head>
-<body style="padding-top: 80px;">
+<body>
 
     <div id="effects-container"></div>
 
@@ -79,7 +25,7 @@
         
         <!-- Блок профиля справа -->
         <div class="header-right" id="userHeader">
-            <a href="#" onclick="openModal('registerModal')" class="auth-btn" id="authBtn" style="display: none;">Войти</a>
+           <a href="#" onclick="openModal('registerModal')" class="auth-btn" id="authBtn" style="display: none;">Войти</a>
             <a href="profile.html" class="profile-btn" id="profileBtn" style="display: none;">
                 <div class="mini-avatar" id="headerAvatar">YM</div>
                 <span id="headerNickname">Ник</span>
@@ -100,120 +46,95 @@
         <a href="#" id="menuAuthLink" onclick="openModal('registerModal'); toggleMenu();">Вход / Регистрация</a>
     </div>
 
-    <!-- Главный экран -->
-    <section class="hero">
-        <h1><span class="title-yellow">YUMATRIN</span> <span class="title-orange">MOBILE</span></h1>
-        <div class="hero-buttons">
-            <button class="hero-btn primary" onclick="openDownloadModal('start', 'Начать играть')">Начать играть</button>
-            <a href="about.html" class="hero-btn secondary" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">Узнать об игре</a>
-        </div>
-    </section>
+    <!-- ОСНОВНОЙ КОНТЕНТ (Обернут в main) -->
+    <main>
+        <!-- Главный экран -->
+        <section class="hero">
+            <h1><span class="title-yellow">YUMATRIN</span> <span class="title-orange">MOBILE</span></h1>
+            <div class="hero-buttons">
+                <button class="hero-btn primary" onclick="openDownloadModal('start', 'Начать играть')">Начать играть</button>
+                <a href="about.html" class="hero-btn secondary" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">Узнать об игре</a>
+            </div>
+        </section>
 
-    <!-- Серверы -->
-    <section class="servers-section" id="servers">
-        <h2 class="section-title">Наши серверы</h2>
-        <p class="section-subtitle">Выбирай сервер, который лучше подходит тебе и скорее заходи в YUMATRIN MOBILE</p>
-        <div class="servers-grid">
-            <div class="server-card">
-                <div class="server-name">01 СЕРВЕР <span>В РАЗРАБОТКЕ</span></div>
-                <div class="server-bar-bg"><div class="server-bar-fill"></div></div>
-                <div class="server-status"><span>Ожидание запуска</span> <span>0 / 1000</span></div>
-                <div class="server-note">
-                    Сервер готовится к открытию. Успей зарегистрироваться, чтобы получить уникальный порядковый номер и стартовый капитал при запуске!
+        <!-- Серверы -->
+        <section class="servers-section" id="servers">
+            <h2 class="section-title">Наши серверы</h2>
+            <p class="section-subtitle">Выбирай сервер, который лучше подходит тебе и скорее заходи в YUMATRIN MOBILE</p>
+            <div class="servers-grid">
+                <div class="server-card">
+                    <div class="server-name">01 СЕРВЕР <span>В РАЗРАБОТКЕ</span></div>
+                    <div class="server-bar-bg"><div class="server-bar-fill"></div></div>
+                    <div class="server-status"><span>Ожидание запуска</span> <span>0 / 1000</span></div>
+                    <div class="server-note">
+                        Сервер готовится к открытию. Успей зарегистрироваться, чтобы получить уникальный порядковый номер и стартовый капитал при запуске!
+                    </div>
+                    <button class="btn-register" onclick="openModal('registerModal')">Регистрация</button>
                 </div>
-                <button class="btn-register" onclick="openModal('registerModal')">Регистрация</button>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Скачать -->
-    <section class="download-section" id="download-section">
-        <h2 class="section-title">Скачать игру</h2>
-        <p class="section-subtitle">Выберите подходящую платформу для установки</p>
-        <div class="download-list-grid">
-            <div class="download-row" onclick="openDownloadModal('google-play', 'Google Play')">
-                <img src="IMAGES/Google.Play.png" alt="Google Play">
-                <div class="download-info"><div class="download-name">Google Play</div><div class="download-desc">Официальный магазин</div></div>
-            </div>
-            <div class="download-row" onclick="openDownloadModal('android', 'Android (APK)')">
-                <img src="IMAGES/Android.png" alt="Android">
-                <div class="download-info"><div class="download-name">Android</div><div class="download-desc">Скачать APK файл</div></div>
-            </div>
-            <div class="download-row" onclick="openDownloadModal('ios', 'iOS')">
-                <img src="IMAGES/IPHONE.png" alt="iOS">
-                <div class="download-info"><div class="download-name">iOS</div><div class="download-desc">App Store</div></div>
-            </div>
-            <div class="download-row" onclick="openDownloadModal('rustore', 'RuStore')">
-                <img src="IMAGES/RuStore.png" alt="RuStore">
-                <div class="download-info"><div class="download-name">RuStore</div><div class="download-desc">Магазин РФ</div></div>
-            </div>
-            <div class="download-row" onclick="openDownloadModal('pc', 'PC (Windows)')">
-                <img src="IMAGES/WIN.png" alt="PC">
-                <div class="download-info"><div class="download-name">PC</div><div class="download-desc">Скачать игру</div></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Соцсети -->
-    <section class="socials-wrapper" id="socials">
-        <div class="social-group" style="margin-bottom: 50px;">
-            <h3>Наш видеохостинг</h3>
-            <div class="social-grid">
-                <a href="#" class="social-card yt" onclick="openDownloadModal('youtube', 'YouTube канал'); return false;">
-                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube
-                </a>
-                <a href="https://www.tiktok.com/@yumatrin.mobile" target="_blank" rel="noopener noreferrer" class="social-card tt">
-                    <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.6-1.58-1.01-.06 2.92-.02 5.84-.07 8.76-.04 1.57-.5 3.14-1.42 4.42-1.4 1.96-3.72 3.1-6.08 3.06-2.23-.02-4.4-.95-5.95-2.5-1.45-1.45-2.23-3.42-2.17-5.46.03-2.17 1-4.27 2.69-5.64 1.71-1.38 4.05-1.85 6.15-1.21v4.17c-1.07-.34-2.26-.2-3.22.39-1.02.61-1.68 1.7-1.73 2.88-.06 1.3.55 2.57 1.55 3.35.96.74 2.23.92 3.35.49 1.04-.4 1.85-1.27 2.15-2.35.14-.51.17-1.05.17-1.58 0-4.63.03-9.26.04-13.89z"/></svg> TikTok
-                </a>
-            </div>
-        </div>
-        <div class="social-group">
-            <h3>Наши социальные сети</h3>
-            <div class="social-grid">
-                <a href="https://discord.gg/HVjps9DYmQ" target="_blank" rel="noopener noreferrer" class="social-card ds">
-                    <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg> Discord
-                </a>
-                <a href="https://vk.ru/yumatrin" target="_blank" rel="noopener noreferrer" class="social-card vk">
-                    <svg viewBox="0 0 24 24"><path d="M13.162 18.994c.609 0 .858-.406.851-1.068-.025-1.198.129-1.689.744-1.785.452-.069 1.258.502 2.386 1.894.558.708 1.003.997 1.686.997h2.278c.624 0 .928-.335.799-.982-.163-.853-1.291-2.55-2.85-4.166-1.472-1.518-1.472-1.518-.198-3.206 1.809-2.37 2.408-3.81 2.408-4.242 0-.436-.247-.614-.751-.614h-2.172c-.567 0-.832.245-1.011.704 0 0-1.01 2.505-2.432 4.112-.55.632-.861.836-1.151.836-.203 0-.341-.152-.341-.773V6.617c0-.601-.134-.878-.641-.878H9.93c-.383 0-.614.209-.614.482 0 .515.76.63.838 2.108v3.068c0 .743-.132.884-.448.884-.444 0-1.688-1.858-2.459-3.993-.259-.726-.514-.998-1.08-.998H3.917c-.568 0-.698.245-.698.704 0 .573 1.315 3.653 3.458 6.94 1.834 2.748 4.076 4.242 6.485 4.242z"/></svg> ВКонтакте
-                </a>
-                <a href="https://t.me/yumatrin" target="_blank" rel="noopener noreferrer" class="social-card tg">
-                    <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> Telegram
-                </a>
-            </div>
-        </div>
-    </section>
-
-    
-
-    <!-- Модалка: Регистрация / Вход -->
-    <div class="modal-overlay" id="registerModal">
-        <div class="modal-content" style="max-width: 450px;">
-            <span class="close-btn" onclick="closeModal('registerModal')">&times;</span>
-            <h3 id="modalTitle" style="font-size: 1.8rem; margin-bottom: 20px;">Регистрация</h3>
-            <div class="checkout-form">
-                <div id="nickGroup">
-                    <label class="checkout-label">Введи игровой ник</label>
-                    <input type="text" id="regNick" class="checkout-input" placeholder="Ник" required>
+        <!-- Скачать -->
+        <section class="download-section" id="download-section">
+            <h2 class="section-title">Скачать игру</h2>
+            <p class="section-subtitle">Выберите подходящую платформу для установки</p>
+            <div class="download-list-grid">
+                <div class="download-row" onclick="openDownloadModal('google-play', 'Google Play')">
+                    <img src="IMAGES/Google.Play.png" alt="Google Play">
+                    <div class="download-info"><div class="download-name">Google Play</div><div class="download-desc">Официальный магазин</div></div>
                 </div>
-                <label class="checkout-label">Укажи почту</label>
-                <input type="email" id="regEmail" class="checkout-input" placeholder="E-mail" required>
-                <label class="checkout-label">Пароль</label>
-                <input type="password" id="regPass" class="checkout-input" placeholder="Пароль" required>
-                
-                <button class="modal-btn" id="submitBtn" onclick="handleAuth()">Зарегистрироваться</button>
-                
-                <div style="text-align: center; margin-top: 15px;">
-                    <a href="#" id="switchModeLink" onclick="toggleAuthMode(); return false;" style="color: #FFD700; font-size: 14px; text-decoration: none;">
-                        У меня уже есть аккаунт
+                <div class="download-row" onclick="openDownloadModal('android', 'Android (APK)')">
+                    <img src="IMAGES/Android.png" alt="Android">
+                    <div class="download-info"><div class="download-name">Android</div><div class="download-desc">Скачать APK файл</div></div>
+                </div>
+                <div class="download-row" onclick="openDownloadModal('ios', 'iOS')">
+                    <img src="IMAGES/IPHONE.png" alt="iOS">
+                    <div class="download-info"><div class="download-name">iOS</div><div class="download-desc">App Store</div></div>
+                </div>
+                <div class="download-row" onclick="openDownloadModal('rustore', 'RuStore')">
+                    <img src="IMAGES/RuStore.png" alt="RuStore">
+                    <div class="download-info"><div class="download-name">RuStore</div><div class="download-desc">Магазин РФ</div></div>
+                </div>
+                <div class="download-row" onclick="openDownloadModal('pc', 'PC (Windows)')">
+                    <img src="IMAGES/WIN.png" alt="PC">
+                    <div class="download-info"><div class="download-name">PC</div><div class="download-desc">Скачать игру</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Соцсети -->
+        <section class="socials-wrapper" id="socials">
+            <div class="social-group" style="margin-bottom: 50px;">
+                <h3>Наш видеохостинг</h3>
+                <div class="social-grid">
+                    <a href="#" class="social-card yt" onclick="openDownloadModal('youtube', 'YouTube канал'); return false;">
+                        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube
+                    </a>
+                    <a href="https://www.tiktok.com/@yumatrin.mobile" target="_blank" rel="noopener noreferrer" class="social-card tt">
+                        <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.6-1.58-1.01-.06 2.92-.02 5.84-.07 8.76-.04 1.57-.5 3.14-1.42 4.42-1.4 1.96-3.72 3.1-6.08 3.06-2.23-.02-4.4-.95-5.95-2.5-1.45-1.45-2.23-3.42-2.17-5.46.03-2.17 1-4.27 2.69-5.64 1.71-1.38 4.05-1.85 6.15-1.21v4.17c-1.07-.34-2.26-.2-3.22.39-1.02.61-1.68 1.7-1.73 2.88-.06 1.3.55 2.57 1.55 3.35.96.74 2.23.92 3.35.49 1.04-.4 1.85-1.27 2.15-2.35.14-.51.17-1.05.17-1.58 0-4.63.03-9.26.04-13.89z"/></svg> TikTok
                     </a>
                 </div>
             </div>
-        </div>   
-        
-        <!-- Футер -->
+            <div class="social-group">
+                <h3>Наши социальные сети</h3>
+                <div class="social-grid">
+                    <a href="https://discord.gg/HVjps9DYmQ" target="_blank" rel="noopener noreferrer" class="social-card ds">
+                        <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg> Discord
+                    </a>
+                    <a href="https://vk.ru/yumatrin" target="_blank" rel="noopener noreferrer" class="social-card vk">
+                        <svg viewBox="0 0 24 24"><path d="M13.162 18.994c.609 0 .858-.406.851-1.068-.025-1.198.129-1.689.744-1.785.452-.069 1.258.502 2.386 1.894.558.708 1.003.997 1.686.997h2.278c.624 0 .928-.335.799-.982-.163-.853-1.291-2.55-2.85-4.166-1.472-1.518-1.472-1.518-.198-3.206 1.809-2.37 2.408-3.81 2.408-4.242 0-.436-.247-.614-.751-.614h-2.172c-.567 0-.832.245-1.011.704 0 0-1.01 2.505-2.432 4.112-.55.632-.861.836-1.151.836-.203 0-.341-.152-.341-.773V6.617c0-.601-.134-.878-.641-.878H9.93c-.383 0-.614.209-.614.482 0 .515.76.63.838 2.108v3.068c0 .743-.132.884-.448.884-.444 0-1.688-1.858-2.459-3.993-.259-.726-.514-.998-1.08-.998H3.917c-.568 0-.698.245-.698.704 0 .573 1.315 3.653 3.458 6.94 1.834 2.748 4.076 4.242 6.485 4.242z"/></svg> ВКонтакте
+                    </a>
+                    <a href="https://t.me/yumatrin" target="_blank" rel="noopener noreferrer" class="social-card tg">
+                        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> Telegram
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main> <!-- ЗАКРЫВАЕМ MAIN -->
+
+    <!-- ПОДВАЛ САЙТА (Вне main, поэтому он будет внизу) -->
     <footer id="footer">
         <div class="footer-container">
-            <!-- Колонка 1: Лого и Реквизиты -->
             <div class="footer-col-main">
                 <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
                     <img src="IMAGES/logo.jpg" alt="YM" style="width: 40px; height: 40px; border-radius: 8px;">
@@ -226,7 +147,6 @@
                 <p style="color: #888; font-size: 14px; line-height: 1.6;">Мобильный проект нового поколения. Огромный мир, живая экономика.</p>
             </div>
 
-            <!-- Колонка 2: Игра -->
             <div class="footer-col">
                 <h4>ИГРА</h4>
                 <a href="index.html#download-section">Как начать играть</a>
@@ -235,7 +155,6 @@
                 <a href="#" onclick="alert('В разработке'); return false;">Форум</a>
             </div>
 
-            <!-- Колонка 3: Информация -->
             <div class="footer-col">
                 <h4>ИНФОРМАЦИЯ</h4>
                 <a href="policy.html">Политика конфиденциальности</a>
@@ -243,7 +162,6 @@
                 <a href="#" onclick="alert('В разработке'); return false;">Оферта</a>
             </div>
 
-            <!-- Колонка 4: Контакты и Соцсети -->
             <div class="footer-col">
                 <h4>КОНТАКТЫ</h4>
                 <a href="mailto:support@yumatrin.ru">✉️ support@yumatrin.ru</a>
@@ -259,9 +177,32 @@
         </div>
         
         <div class="copyright">
-            <p>  2026 YUMATRIN MOBILE. Все права защищены.<br>Проект находится в стадии активной разработки.</p>
+            <p>&copy; 2026 YUMATRIN MOBILE. Все права защищены.<br>Проект находится в стадии активной разработки.</p>
         </div>
     </footer>
+
+    <!-- Модалка: Регистрация / Вход -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-content" style="max-width: 450px;">
+            <span class="close-btn" onclick="closeModal('registerModal')">&times;</span>
+            <h3 id="modalTitle" style="font-size: 1.8rem; margin-bottom: 20px;">Регистрация</h3>
+            <div class="checkout-form">
+                <div id="nickGroup">
+                    <label class="checkout-label">Введи игровой ник</label>
+                    <input type="text" id="regNick" class="checkout-input" placeholder="Ник" required>
+                </div>
+                <label class="checkout-label">Укажи почту</label>
+                <input type="email" id="regEmail" class="checkout-input" placeholder="E-mail" required>
+                <label class="checkout-label">Пароль</label>
+                <input type="password" id="regPass" class="checkout-input" placeholder="Пароль" required>
+                <button class="modal-btn" id="submitBtn" onclick="handleAuth()">Зарегистрироваться</button>
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="#" id="switchModeLink" onclick="toggleAuthMode(); return false;" style="color: #FFD700; font-size: 14px; text-decoration: none;">
+                        У меня уже есть аккаунт
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Модалка: Скачивание -->
