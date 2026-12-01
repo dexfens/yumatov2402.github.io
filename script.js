@@ -1,7 +1,6 @@
 // ==========================================
-// 1. УПРАВЛЕНИЕ МЕНЮ И МОДАЛКАМИ
+// 1. ФУНКЦИИ МЕНЮ И МОДАЛОК
 // ==========================================
-
 function toggleMenu() {
     var menu = document.getElementById('sideMenu');
     if (menu) menu.classList.toggle('active');
@@ -22,47 +21,26 @@ function openDownloadModal(platform, name) {
     var text = document.getElementById('downloadModalText');
     if (title && text) {
         title.innerText = name + ' - В разработке';
-        text.innerText = 'Ссылка на скачивание для ' + name + ' появится после релиза игры.';
+        text.innerText = 'Ссылка появится после релиза.';
         openModal('downloadModal');
     }
 }
 
-function openDonatePage() {
-    var donatePage = document.getElementById('donatePage');
-    if (donatePage) donatePage.style.display = 'block';
-}
-
-function closeDonatePage() {
-    var donatePage = document.getElementById('donatePage');
-    if (donatePage) donatePage.style.display = 'none';
-}
+function openDonatePage() { openModal('donatePage'); }
 
 function scrollToServersAndRegister() {
     var servers = document.getElementById('servers');
-    if (servers) {
-        servers.scrollIntoView({ behavior: 'smooth' });
-    }
-    setTimeout(function() {
-        openModal('registerModal');
-    }, 800);
-}
-
-// Закрытие модалок при клике на темный фон
-window.onclick = function(event) {
-    if (event.target.classList.contains('modal-overlay')) {
-        event.target.classList.remove('active');
-    }
+    if (servers) servers.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(function() { openModal('registerModal'); }, 800);
 }
 
 // ==========================================
-// 2. ЛОГИКА ВХОДА И РЕГИСТРАЦИИ
+// 2. АВТОРИЗАЦИЯ (ВХОД И РЕГИСТРАЦИЯ)
 // ==========================================
-
 let isRegisterMode = true;
 
 function toggleAuthMode() {
     isRegisterMode = !isRegisterMode;
-    
     var title = document.getElementById('modalTitle');
     var nickGroup = document.getElementById('nickGroup');
     var submitBtn = document.getElementById('submitBtn');
@@ -92,48 +70,36 @@ async function handleAuth() {
 
     if (isRegisterMode) {
         if (!nick) { alert('Придумай никнейм!'); return; }
-        
         const { error } = await supabaseClient.auth.signUp({ 
-            email: email, 
-            password: pass, 
-            options: { data: { nickname: nick } } 
+            email: email, password: pass, options: { data: { nickname: nick } } 
         });
-        if (error) {
-            alert('Ошибка: ' + error.message);
-        } else {
-            alert('Регистрация успешна!');
-            window.location.href = 'profile.html';
-        }
+        if (error) alert('Ошибка: ' + error.message);
+        else { alert('Успех!'); window.location.href = 'profile.html'; }
     } else {
         const { error } = await supabaseClient.auth.signInWithPassword({ email: email, password: pass });
-        if (error) {
-            alert('Ошибка входа: ' + error.message);
-        } else {
-            alert('Успешный вход!');
-            window.location.href = 'profile.html';
-        }
+        if (error) alert('Ошибка входа: ' + error.message);
+        else { alert('Успешный вход!'); window.location.href = 'profile.html'; }
     }
 }
 
 // ==========================================
-// 3. УМНЫЙ ВЫХОД
+// 3. УМНЫЙ ВЫХОД (Не дает застрять)
 // ==========================================
-
 async function logout() {
     try {
         await supabaseClient.auth.signOut();
     } catch (e) {
         console.log("Сессии уже нет, принудительная очистка");
     }
+    // Жестко чистим память браузера от данных Supabase
     localStorage.clear(); 
     sessionStorage.clear();
     window.location.href = 'index.html';
 }
 
 // ==========================================
-// 4. ПРОВЕРКА АВТОРИЗАЦИИ НА ГЛАВНОЙ
+// 4. УМНАЯ ПРОВЕРКА ПРИ ЗАГРУЗКЕ САЙТА
 // ==========================================
-
 async function checkAuthOnMain() {
     const { data: { session } } = await supabaseClient.auth.getSession();
     const user = session ? session.user : null;
@@ -144,6 +110,7 @@ async function checkAuthOnMain() {
     const menuAuthLink = document.getElementById('menuAuthLink');
 
     if (user) {
+        // Если пользователь есть
         if (authBtn) authBtn.style.display = 'none';
         if (profileBtn) {
             profileBtn.style.display = 'flex';
@@ -154,6 +121,7 @@ async function checkAuthOnMain() {
         if (menuProfileLink) menuProfileLink.style.display = 'block';
         if (menuAuthLink) menuAuthLink.style.display = 'none';
     } else {
+        // Если пользователь ВЫШЕЛ или его УДАЛИЛИ
         if (authBtn) authBtn.style.display = 'block';
         if (profileBtn) profileBtn.style.display = 'none';
         if (menuProfileLink) menuProfileLink.style.display = 'none';
@@ -164,14 +132,15 @@ async function checkAuthOnMain() {
 // ==========================================
 // 5. ЗАЩИТА ЛИЧНОГО КАБИНЕТА
 // ==========================================
-
 async function checkProfileAuth() {
     const { data: { session }, error } = await supabaseClient.auth.getSession();
     
+    // Если ошибка или нет сессии — выкидываем на главную
     if (error || !session) {
         localStorage.clear(); 
         window.location.href = 'index.html';
     } else {
+        // Если сессия есть, подставляем данные
         const nickname = session.user.user_metadata.nickname || 'Игрок';
         const userNameEl = document.getElementById('userName');
         const userNameCardEl = document.getElementById('userNameCard');
@@ -181,14 +150,13 @@ async function checkProfileAuth() {
     }
 }
 
-// ==========================================
-// 6. ЗАПУСК ПРИ ЗАГРУЗКЕ
-// ==========================================
-
+// Запускаем проверки в зависимости от страницы
 document.addEventListener('DOMContentLoaded', () => {
+    // Если мы на главной
     if (document.getElementById('authBtn')) {
         setTimeout(checkAuthOnMain, 500);
     }
+    // Если мы в кабинете
     if (document.getElementById('userNameCard')) {
         checkProfileAuth();
     }

@@ -61,12 +61,12 @@
             <div class="dash-grid-top">
                 <!-- Карточка персонажа -->
                 <div class="dash-card character-card">
-                    <div class="char-title">Имя персонажа</div>
+                    <div class="char-title">Ім'я персонажа</div>
                     <div class="char-name" id="userNameCard">Игрок</div>
                     <div class="char-avatar">
                         <img src="IMAGES/logo.jpg" alt="Avatar">
                     </div>
-                    <div class="char-id">Игровой ID: <span id="userId">001</span></div>
+                    <div class="char-id">Игровой ID: <span id="userId">1930</span></div>
                     <div class="char-last-login">Последний вход:<br><span id="lastLogin">Сегодня</span></div>
                     
                     <div class="char-status">
@@ -154,7 +154,7 @@
                     <div class="extra-card border-pink">
                         <div class="extra-icon">📞</div>
                         <div class="extra-label">Номер телефона</div>
-                        <div class="extra-value">Отсутствует</div>
+                        <div class="extra-value">+7 (999) 123-45-67</div>
                     </div>
                 </div>
             </div>
@@ -162,15 +162,15 @@
         </main>
     </div>
 
-        <!-- Подключение Supabase -->
+       <!-- Подключение Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const SUPABASE_URL = 'https://gczulopgxwilgjzymgqk.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_SmRxDF-kuxeSCKXn_ENKcw_wipFYAS';
+        const SUPABASE_ANON_KEY = 'sb_publishable_SmRxDF-kuxeSCkXn_ENKcw_wipiFYA5';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     </script>
     
-    <!-- Подключаем наш умный скрипт с защитой -->
+    <!-- Подключаем наш умный скрипт -->
     <script src="script.js"></script>
 </body>
 </html>
