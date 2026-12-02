@@ -384,3 +384,18 @@ body {
     .skills-grid { grid-template-columns: 1fr; }
     .extra-grid { grid-template-columns: 1fr; }
 }
+
+/* Серые иконки соцсетей в футере */
+.footer-socials-clean img {
+    width: 18px !important;
+    height: 18px !important;
+    object-fit: contain !important;
+    filter: grayscale(100%) brightness(200%) !important; /* Делает картинку серой */
+    opacity: 0.6;
+    transition: 0.3s;
+}
+
+.footer-socials-clean a:hover img {
+    filter: grayscale(0%) brightness(100%) !important; /* При наведении возвращает цвет */
+    opacity: 1;
+}
