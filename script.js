@@ -1,163 +1,140 @@
-// ==========================================
-// 1. ФУНКЦИИ МЕНЮ И МОДАЛОК
-// ==========================================
-function toggleMenu() {
-    var menu = document.getElementById('sideMenu');
-    if (menu) menu.classList.toggle('active');
+function toggleMenu() { document.getElementById('sideMenu').classList.toggle('active'); }
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+function openDonatePage() { document.getElementById('donatePage').classList.add('active'); document.body.style.overflow = 'hidden'; }
+function closeDonatePage() { document.getElementById('donatePage').classList.remove('active'); document.body.style.overflow = 'auto'; }
+
+function scrollToServersAndRegister() { 
+    document.getElementById('servers').scrollIntoView({ behavior: 'smooth' }); 
+    setTimeout(() => { openModal('registerModal'); }, 800); 
 }
 
-function openModal(id) {
-    var modal = document.getElementById(id);
-    if (modal) modal.classList.add('active');
+function showRegisterStub() {
+    document.getElementById('downloadModalTitle').innerText = "Регистрация";
+    document.getElementById('downloadModalText').innerText = "На данный момент игра находится в стадии активной разработки. Ожидайте новостей от руководства проекта YUMATRIN MOBILE!";
+    closeModal('registerModal');
+    openModal('downloadModal');
 }
 
-function closeModal(id) {
-    var modal = document.getElementById(id);
-    if (modal) modal.classList.remove('active');
+function showDonateStub() {
+    document.getElementById('downloadModalTitle').innerText = "Донат";
+    document.getElementById('downloadModalText').innerText = "Система пополнения временно недоступна. Мы работаем над подключением платежных систем.";
+    openModal('downloadModal');
 }
 
-function openDownloadModal(platform, name) {
-    var title = document.getElementById('downloadModalTitle');
-    var text = document.getElementById('downloadModalText');
-    if (title && text) {
-        title.innerText = name + ' - В разработке';
-        text.innerText = 'Ссылка появится после релиза.';
-        openModal('downloadModal');
+function openWorldTab(tabId, btnElement) {
+    let contents = document.querySelectorAll('.world-content');
+    contents.forEach(content => {
+        content.classList.remove('active');
+        content.style.display = 'none'; 
+    });
+
+    let tabs = document.querySelectorAll('.world-tab');
+    tabs.forEach(tab => {
+        tab.classList.remove('active');
+    });
+
+    let targetTab = document.getElementById(tabId);
+    if (targetTab) {
+        targetTab.classList.add('active');
+        targetTab.style.display = 'block';
+    }
+
+    if (btnElement) {
+        btnElement.classList.add('active');
     }
 }
 
-function openDonatePage() { openModal('donatePage'); }
-
-function scrollToServersAndRegister() {
-    var servers = document.getElementById('servers');
-    if (servers) servers.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(function() { openModal('registerModal'); }, 800);
-}
-
-// ==========================================
-// 2. АВТОРИЗАЦИЯ (ВХОД И РЕГИСТРАЦИЯ)
-// ==========================================
-let isRegisterMode = true;
-
-function toggleAuthMode() {
-    isRegisterMode = !isRegisterMode;
-    var title = document.getElementById('modalTitle');
-    var nickGroup = document.getElementById('nickGroup');
-    var submitBtn = document.getElementById('submitBtn');
-    var switchLink = document.getElementById('switchModeLink');
-    
-    if (!title || !nickGroup || !submitBtn || !switchLink) return;
-
-    if (isRegisterMode) {
-        title.innerText = 'Регистрация';
-        nickGroup.style.display = 'block';
-        submitBtn.innerText = 'Зарегистрироваться';
-        switchLink.innerText = 'У меня уже есть аккаунт';
-    } else {
-        title.innerText = 'Вход в аккаунт';
-        nickGroup.style.display = 'none';
-        submitBtn.innerText = 'Войти';
-        switchLink.innerText = 'Создать новый аккаунт';
-    }
-}
-
-async function handleAuth() {
-    var email = document.getElementById('regEmail').value;
-    var pass = document.getElementById('regPass').value;
-    var nick = document.getElementById('regNick').value;
-    
-    if (!email || !pass) { alert('Заполни почту и пароль!'); return; }
-
-    if (isRegisterMode) {
-        if (!nick) { alert('Придумай никнейм!'); return; }
-        const { error } = await supabaseClient.auth.signUp({ 
-            email: email, password: pass, options: { data: { nickname: nick } } 
-        });
-        if (error) alert('Ошибка: ' + error.message);
-        else { alert('Успех!'); window.location.href = 'profile.html'; }
-    } else {
-        const { error } = await supabaseClient.auth.signInWithPassword({ email: email, password: pass });
-        if (error) alert('Ошибка входа: ' + error.message);
-        else { alert('Успешный вход!'); window.location.href = 'profile.html'; }
-    }
-}
-
-// ==========================================
-// 3. УМНЫЙ ВЫХОД (Не дает застрять)
-// ==========================================
-async function logout() {
-    try {
-        await supabaseClient.auth.signOut();
-    } catch (e) {
-        console.log("Сессии уже нет, принудительная очистка");
-    }
-    // Жестко чистим память браузера от данных Supabase
-    localStorage.clear(); 
-    sessionStorage.clear();
-    window.location.href = 'index.html';
-}
-
-// ==========================================
-// 4. УМНАЯ ПРОВЕРКА ПРИ ЗАГРУЗКЕ САЙТА
-// ==========================================
-async function checkAuthOnMain() {
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    const user = session ? session.user : null;
-    
-    const authBtn = document.getElementById('authBtn');
-    const profileBtn = document.getElementById('profileBtn');
-    const menuProfileLink = document.getElementById('menuProfileLink');
-    const menuAuthLink = document.getElementById('menuAuthLink');
-
-    if (user) {
-        // Если пользователь есть
-        if (authBtn) authBtn.style.display = 'none';
-        if (profileBtn) {
-            profileBtn.style.display = 'flex';
-            const nick = user.user_metadata.nickname || 'Игрок';
-            document.getElementById('headerNickname').innerText = nick;
-            document.getElementById('headerAvatar').innerText = nick.charAt(0).toUpperCase();
+document.addEventListener("DOMContentLoaded", function() {
+    const hash = window.location.hash;
+    if (hash) {
+        const tabId = hash.replace('#', '');
+        const tabBtn = document.querySelector(`.world-tab[onclick*="${tabId}"]`);
+        if (tabBtn) {
+            openWorldTab(tabId, tabBtn);
         }
-        if (menuProfileLink) menuProfileLink.style.display = 'block';
-        if (menuAuthLink) menuAuthLink.style.display = 'none';
-    } else {
-        // Если пользователь ВЫШЕЛ или его УДАЛИЛИ
-        if (authBtn) authBtn.style.display = 'block';
-        if (profileBtn) profileBtn.style.display = 'none';
-        if (menuProfileLink) menuProfileLink.style.display = 'none';
-        if (menuAuthLink) menuAuthLink.style.display = 'block';
     }
-}
+});
 
-// ==========================================
-// 5. ЗАЩИТА ЛИЧНОГО КАБИНЕТА
-// ==========================================
-async function checkProfileAuth() {
-    const { data: { session }, error } = await supabaseClient.auth.getSession();
+function openDownloadModal(platform, title) {
+    let text = "";
+    if (platform === 'start') text = "Уважаемые игроки! На данный момент проект находится в стадии активной разработки.";
+    else if (platform === 'google-play') text = "Скачивание в Google Play пока недоступно. Мы работаем над публикацией!";
+    else if (platform === 'android') text = "Скачивание APK-файла пока недоступно. Мы работаем над этим!";
+    else if (platform === 'ios') text = "Приложение еще не опубликовано в App Store.";
+    else if (platform === 'rustore') text = "В магазине RuStore игра пока недоступна.";
+    else if (platform === 'pc') text = "Скачивание лаунчера для Windows временно приостановлено.";
+    else if (platform === 'macos') text = "Скачивание лаунчера для macOS временно приостановлено.";
+    else if (platform === 'youtube') text = "Наш YouTube канал находится в разработке. Скоро мы выложим кучу крутых видео!";
     
-    // Если ошибка или нет сессии — выкидываем на главную
-    if (error || !session) {
-        localStorage.clear(); 
-        window.location.href = 'index.html';
-    } else {
-        // Если сессия есть, подставляем данные
-        const nickname = session.user.user_metadata.nickname || 'Игрок';
-        const userNameEl = document.getElementById('userName');
-        const userNameCardEl = document.getElementById('userNameCard');
-        
-        if (userNameEl) userNameEl.innerText = nickname;
-        if (userNameCardEl) userNameCardEl.innerText = nickname;
-    }
+    document.getElementById('downloadModalTitle').innerText = title;
+    document.getElementById('downloadModalText').innerText = text;
+    openModal('downloadModal');
 }
 
-// Запускаем проверки в зависимости от страницы
-document.addEventListener('DOMContentLoaded', () => {
-    // Если мы на главной
-    if (document.getElementById('authBtn')) {
-        setTimeout(checkAuthOnMain, 500);
+function openCheckout(amount, price) { 
+    document.getElementById('checkoutAmount').innerText = amount; 
+    document.getElementById('checkoutPrice').innerText = price; 
+    document.getElementById('agreeCheckbox').checked = false; 
+    togglePayBtn(); 
+    openModal('checkoutModal'); 
+}
+
+function togglePayBtn() { 
+    const checkbox = document.getElementById('agreeCheckbox'); 
+    const btn = document.getElementById('payBtn'); 
+    if(checkbox.checked) { btn.style.opacity = '1'; btn.style.pointerEvents = 'auto'; } 
+    else { btn.style.opacity = '0.5'; btn.style.pointerEvents = 'none'; } 
+}
+
+function processPayment() { 
+    if(document.getElementById('hp_field').value !== '') return false; 
+    document.getElementById('downloadModalTitle').innerText = "Оплата";
+    document.getElementById('downloadModalText').innerText = "Оплата временно недоступна. Платежная система в разработке.";
+    closeModal('checkoutModal'); 
+    openModal('downloadModal');
+}
+
+window.onclick = function(event) { 
+    if (event.target.classList.contains('modal-overlay')) { 
+        event.target.classList.remove('active'); 
+    } 
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    const container = document.getElementById('effects-container');
+    if (!container) return;
+
+    function createLeaf() {
+        const leaf = document.createElement('div');
+        leaf.classList.add('falling-leaf');
+        leaf.innerHTML = Math.random() > 0.5 ? '🍂' : '🍁';
+        leaf.style.left = Math.random() * 100 + 'vw';
+        leaf.style.animationDuration = (Math.random() * 5 + 6) + 's';
+        leaf.style.fontSize = (Math.random() * 15 + 15) + 'px';
+        container.appendChild(leaf);
+        setTimeout(() => leaf.remove(), 11000);
     }
-    // Если мы в кабинете
-    if (document.getElementById('userNameCard')) {
-        checkProfileAuth();
+
+    function createSpark() {
+        const spark = document.createElement('div');
+        spark.classList.add('fire-spark');
+        spark.style.left = Math.random() * 100 + 'vw';
+        spark.style.bottom = '-10px';
+        spark.style.animationDuration = (Math.random() * 2 + 1) + 's';
+        container.appendChild(spark);
+        setTimeout(() => spark.remove(), 3000);
     }
+
+    function createStar() {
+        const star = document.createElement('div');
+        star.classList.add('twinkling-star');
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.top = Math.random() * 100 + 'vh';
+        star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+        container.appendChild(star);
+        setTimeout(() => star.remove(), 4000);
+    }
+
 });
