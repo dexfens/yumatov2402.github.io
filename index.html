@@ -124,59 +124,65 @@
         </div>
     </section>
 
-            <!-- ФУТЕР -->
-    <footer id="footer" style="width: 100%; background: #030610; padding: 60px 20px 20px; box-sizing: border-box; border-top: 1px solid #1a2a45; margin-top: 50px;">
-        <div class="footer-container" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px;">
+               <!-- ФУТЕР (Адаптированный) -->
+    <footer id="footer" style="background: #030610; border-top: 1px solid #1a2a45; padding: 50px 20px 20px; box-sizing: border-box; width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 40px;">
             
-            <div class="footer-col-main">
+            <!-- Колонка 1: Лого и Реквизиты -->
+            <div style="display: flex; flex-direction: column; align-items: flex-start;">
                 <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
-                    <img src="IMAGES/logo.jpg" alt="YM" style="width: 40px; height: 40px; border-radius: 8px;">
+                    <img src="IMAGES/logo.jpg" alt="YM" style="width: 40px; height: 40px; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);">
                     <span style="font-weight: 900; font-size: 20px;"><span style="color: white;">YUMATRIN</span> <span style="color: #00F2FE;">MOBILE</span></span>
                 </div>
                 <div style="color: #aaa; font-size: 13px; line-height: 1.6; margin-bottom: 10px;">
                     <strong style="color: #ccc;">Владелец проекта:</strong><br>ИП Юматов Даниил Айратович<br>
                     <strong style="color: #ccc;">ИНН:</strong> 027756463121
                 </div>
-                <p style="color: #888; font-size: 14px; line-height: 1.6;">Мобильный проект нового поколения. Огромный мир, живая экономика.</p>
+                <p style="color: #888; font-size: 14px; line-height: 1.6; margin: 0;">Мобильный проект нового поколения. Огромный мир, живая экономика.</p>
             </div>
 
-            <div class="footer-col">
-                <h4 style="color: #00F2FE; margin-bottom: 20px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">ИГРА</h4>
-                <a href="index.html#download-section" style="display: block; color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='#00F2FE'" onmouseout="this.style.color='#aaa'">Как начать играть</a>
-                <a href="index.html#servers" style="display: block; color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='#00F2FE'" onmouseout="this.style.color='#aaa'">Серверы</a>
-                <a href="#" onclick="alert('В разработке'); return false;" style="display: block; color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='#00F2FE'" onmouseout="this.style.color='#aaa'">Магазин</a>
-                <a href="#" onclick="alert('В разработке'); return false;" style="display: block; color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='#00F2FE'" onmouseout="this.style.color='#aaa'">Форум</a>
+            <!-- Колонка 2: Игра -->
+            <div style="display: flex; flex-direction: column;">
+                <h4 style="color: #00F2FE; margin-bottom: 20px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-top: 0;">ИГРА</h4>
+                <a href="index.html#download-section" style="color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none;">Как начать играть</a>
+                <a href="index.html#servers" style="color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none;">Серверы</a>
+                <a href="#" onclick="alert('В разработке'); return false;" style="color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none;">Магазин</a>
+                <a href="#" onclick="alert('В разработке'); return false;" style="color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none;">Форум</a>
             </div>
 
-            <div class="footer-col">
-                <h4 style="color: #00F2FE; margin-bottom: 20px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">ИНФОРМАЦИЯ</h4>
-                <a href="policy.html" style="display: block; color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='#00F2FE'" onmouseout="this.style.color='#aaa'">Политика конфиденциальности</a>
-                <a href="rules.html" style="display: block; color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='#00F2FE'" onmouseout="this.style.color='#aaa'">Правила игры</a>
+            <!-- Колонка 3: Информация -->
+            <div style="display: flex; flex-direction: column;">
+                <h4 style="color: #00F2FE; margin-bottom: 20px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-top: 0;">ИНФОРМАЦИЯ</h4>
+                <a href="policy.html" style="color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none;">Политика конфиденциальности</a>
+                <a href="rules.html" style="color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none;">Правила игры</a>
+                <a href="#" onclick="alert('В разработке'); return false;" style="color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none;">Оферта</a>
             </div>
 
-            <div class="footer-col">
-                <h4 style="color: #00F2FE; margin-bottom: 20px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">КОНТАКТЫ</h4>
-                <a href="mailto:support@yumatrin.ru" style="display: block; color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='#00F2FE'" onmouseout="this.style.color='#aaa'">✉️ support@yumatrin.ru</a>
-                <a href="https://t.me/yumatrin_support_bot" target="_blank" style="display: block; color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='#00F2FE'" onmouseout="this.style.color='#aaa'">💬 Техническая поддержка</a>
+            <!-- Колонка 4: Контакты -->
+            <div style="display: flex; flex-direction: column;">
+                <h4 style="color: #00F2FE; margin-bottom: 20px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-top: 0;">КОНТАКТЫ</h4>
+                <a href="mailto:support@yumatrin.ru" style="color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none;">✉️ support@yumatrin.ru</a>
+                <a href="https://t.me/yumatrin" target="_blank" style="color: #aaa; font-size: 14px; margin-bottom: 12px; text-decoration: none;">💬 Техподдержка</a>
                 
                 <div style="display: flex; gap: 10px; margin-top: 15px;">
-                    <a href="https://www.youtube.com" target="_blank" style="display: flex; justify-content: center; align-items: center; width: 36px; height: 36px; background: #0a1525; border-radius: 8px; border: 1px solid #1a2a45; text-decoration: none; transition: 0.3s;" onmouseover="this.style.background='#00F2FE'; this.style.borderColor='#00F2FE'" onmouseout="this.style.background='#0a1525'; this.style.borderColor='#1a2a45'">
+                    <a href="https://www.youtube.com" target="_blank" style="display: flex; justify-content: center; align-items: center; width: 36px; height: 36px; background: #0a1525; border-radius: 8px; border: 1px solid #1a2a45; text-decoration: none;">
                         <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: #888;"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                     </a>
-                    <a href="https://t.me/yumatrin" target="_blank" style="display: flex; justify-content: center; align-items: center; width: 36px; height: 36px; background: #0a1525; border-radius: 8px; border: 1px solid #1a2a45; text-decoration: none; transition: 0.3s;" onmouseover="this.style.background='#00F2FE'; this.style.borderColor='#00F2FE'" onmouseout="this.style.background='#0a1525'; this.style.borderColor='#1a2a45'">
+                    <a href="https://t.me/yumatrin" target="_blank" style="display: flex; justify-content: center; align-items: center; width: 36px; height: 36px; background: #0a1525; border-radius: 8px; border: 1px solid #1a2a45; text-decoration: none;">
                         <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: #888;"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                     </a>
-                    <a href="https://vk.ru/yumatrin" target="_blank" style="display: flex; justify-content: center; align-items: center; width: 36px; height: 36px; background: #0a1525; border-radius: 8px; border: 1px solid #1a2a45; text-decoration: none; transition: 0.3s;" onmouseover="this.style.background='#00F2FE'; this.style.borderColor='#00F2FE'" onmouseout="this.style.background='#0a1525'; this.style.borderColor='#1a2a45'">
+                    <a href="https://vk.ru/yumatrin" target="_blank" style="display: flex; justify-content: center; align-items: center; width: 36px; height: 36px; background: #0a1525; border-radius: 8px; border: 1px solid #1a2a45; text-decoration: none;">
                         <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: #888;"><path d="M13.162 18.994c.609 0 .858-.406.851-1.068-.025-1.198.129-1.689.744-1.785.452-.069 1.258.502 2.386 1.894.558.708 1.003.997 1.686.997h2.278c.624 0 .928-.335.799-.982-.163-.853-1.291-2.55-2.85-4.166-1.472-1.518-1.472-1.518-.198-3.206 1.809-2.37 2.408-3.81 2.408-4.242 0-.436-.247-.614-.751-.614h-2.172c-.567 0-.832.245-1.011.704 0 0-1.01 2.505-2.432 4.112-.55.632-.861.836-1.151.836-.203 0-.341-.152-.341-.773V6.617c0-.601-.134-.878-.641-.878H9.93c-.383 0-.614.209-.614.482 0 .515.76.63.838 2.108v3.068c0 .743-.132.884-.448.884-.444 0-1.688-1.858-2.459-3.993-.259-.726-.514-.998-1.08-.998H3.917c-.568 0-.698.245-.698.704 0 .573 1.315 3.653 3.458 6.94 1.834 2.748 4.076 4.242 6.485 4.242z"/></svg>
                     </a>
-                    <a href="https://discord.gg/HVjps9DYmQ" target="_blank" style="display: flex; justify-content: center; align-items: center; width: 36px; height: 36px; background: #0a1525; border-radius: 8px; border: 1px solid #1a2a45; text-decoration: none; transition: 0.3s;" onmouseover="this.style.background='#00F2FE'; this.style.borderColor='#00F2FE'" onmouseout="this.style.background='#0a1525'; this.style.borderColor='#1a2a45'">
+                    <a href="https://discord.gg/HVjps9DYmQ" target="_blank" style="display: flex; justify-content: center; align-items: center; width: 36px; height: 36px; background: #0a1525; border-radius: 8px; border: 1px solid #1a2a45; text-decoration: none;">
                         <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: #888;"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>
                     </a>
                 </div>
             </div>
         </div>
         
-        <div style="width: 100%; text-align: center; padding-top: 20px; border-top: 1px solid #1a2a45;">
+        <!-- Копирайт -->
+        <div style="text-align: center; padding-top: 20px; border-top: 1px solid #1a2a45;">
             <p style="color: #555; font-size: 12px; margin: 0; line-height: 1.6;">
                 &copy; 2026 YUMATRIN MOBILE. Все права защищены.<br>Проект находится в стадии активной разработки.
             </p>
