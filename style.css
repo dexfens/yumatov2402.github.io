@@ -451,3 +451,82 @@ section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
         padding-right: 15px !important;
     }
 }
+
+/* =========================================
+   ЖЕСТКИЙ АДАПТИВ ДЛЯ ТЕЛЕФОНОВ (ФУТЕР)
+   ========================================= */
+@media (max-width: 768px) {
+    /* Принудительно делаем футер в один столбик */
+    footer, #footer {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        padding: 40px 15px !important;
+    }
+
+    /* Контейнер с колонками */
+    .footer-container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 30px !important;
+        width: 100% !important;
+    }
+
+    /* Сами колонки */
+    .footer-col-main, .footer-col {
+        width: 100% !important;
+        max-width: 100% !important;
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    /* Логотип и текст в первой колонке */
+    .footer-col-main .logo-container {
+        justify-content: center !important;
+        margin-bottom: 15px !important;
+    }
+    .footer-col-main p, .footer-col-main div {
+        text-align: center !important;
+        max-width: 100% !important;
+    }
+
+    /* Заголовки (ИГРА, ИНФОРМАЦИЯ, КОНТАКТЫ) */
+    .footer-col h4 {
+        text-align: center !important;
+        margin-bottom: 15px !important;
+        width: 100% !important;
+    }
+
+    /* Ссылки внутри колонок */
+    .footer-col a {
+        text-align: center !important;
+        display: block !important;
+        width: 100% !important;
+        padding: 10px !important;
+        margin-bottom: 5px !important;
+        border: none !important; /* Убираем рамки для чистоты */
+        background: transparent !important;
+    }
+
+    /* Иконки соцсетей */
+    .footer-socials-clean, 
+    .footer-col > div {
+        display: flex !important;
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+    }
+
+    /* Копирайт */
+    .copyright {
+        width: 100% !important;
+        text-align: center !important;
+        margin-top: 30px !important;
+        padding-top: 20px !important;
+        border-top: 1px solid #1a2a45 !important;
+    }
+}
