@@ -530,3 +530,31 @@ section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
         border-top: 1px solid #1a2a45 !important;
     }
 }
+
+@media (max-width: 768px) {
+    /* Футер в один столбик */
+    #footer > div {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 30px !important;
+    }
+
+    #footer > div > div {
+        flex: 1 1 100% !important;
+        align-items: center !important;
+        text-align: center !important;
+        width: 100% !important;
+    }
+
+    /* Текст внутри колонок по центру */
+    #footer p, #footer a, #footer h4, #footer div {
+        text-align: center !important;
+    }
+
+    /* Иконки соцсетей по центру */
+    #footer .footer-socials-clean, 
+    #footer > div > div > div:last-child {
+        justify-content: center !important;
+    }
+}
