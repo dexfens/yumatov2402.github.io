@@ -377,20 +377,6 @@ section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
 /* =========================================
    АДАПТИВ
    ========================================= */
-@media (max-width: 768px) {
-    .policy-page, .world-page { padding-top: 100px; }
-    .world-container { flex-direction: column; }
-    .world-sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; }
-    .world-tab { flex: 1 1 40%; font-size: 0.85rem; padding: 10px; justify-content: center; }
-    .world-title { font-size: 1.8rem; }
-    .card-header h3 { font-size: 1.2rem; }
-    .policy-main-title { font-size: 1.8rem; }
-    .footer-container { flex-direction: column; }
-}
-
-/* =========================================
-   АДАПТИВ
-   ========================================= */
 @media (max-width: 900px) {
     .footer-container { grid-template-columns: 1fr 1fr; }
     .footer-col-main { grid-column: span 2; text-align: center; align-items: center; }
